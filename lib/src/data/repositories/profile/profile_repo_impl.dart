@@ -24,7 +24,7 @@ class ProfileRepoImpl implements ProfileRepo {
             .map((e) => EnrolledCourse.fromJson(e))
             .toList();
 
-        return right({'course': courses});
+        return right({'course': courses, 'user': data});
       } else {
         return Left(Failure(message: "${response.statusMessage}"));
       }

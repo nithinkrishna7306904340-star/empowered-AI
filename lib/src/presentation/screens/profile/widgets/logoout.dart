@@ -19,7 +19,6 @@ class LogoutSessionCard extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          /// LEFT TEXT
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -42,15 +41,25 @@ class LogoutSessionCard extends StatelessWidget {
             ],
           ),
 
-          /// RIGHT BUTTON
-          GestureDetector(
-            onTap: onLogout,
-            child: Text(
-              "Logout",
-              style: GoogleFonts.inter(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: Colors.red.shade700,
+          Material(
+            color: Colors.red.withOpacity(0.1),
+            borderRadius: BorderRadius.circular(8),
+            child: InkWell(
+              onTap: onLogout,
+              borderRadius: BorderRadius.circular(8),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
+                child: Text(
+                  "Logout",
+                  style: GoogleFonts.inter(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.red.shade700,
+                  ),
+                ),
               ),
             ),
           ),

@@ -11,16 +11,24 @@ class CourseRepoImpl implements CourseRepo {
   @override
   Future<Either<Failure, Map<String, dynamic>>> fetchCourses() async {
     final url = "${Url.baseUrl}/${Url.getNewcourses}";
+
     try {
       final response = await DioClient.dio.get(url);
+
       if (response.statusCode == 200) {
-        final courseList = CourseModel.fromJsonList(response.data);
+        final List<dynamic> data = response.data;
+
+        final List<CourseModel> courseList = data
+            .map((e) => CourseModel.fromJson(e))
+            .toList();
+
         return right({"courses": courseList});
       } else {
         return Left(Failure(message: "${response.statusMessage}"));
       }
     } on DioException catch (e) {
       log("❌ Dio error: ${e.message}");
+
       return left(
         Failure(
           message:
@@ -30,6 +38,7 @@ class CourseRepoImpl implements CourseRepo {
       );
     } catch (e) {
       log("💥 Unexpected error: $e");
+
       return left(Failure(message: "$e"));
     }
   }

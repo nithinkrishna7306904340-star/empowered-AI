@@ -1,9 +1,12 @@
 import 'dart:developer';
+import 'dart:ui';
 
 import 'package:empowered_ai/src/data/repositories/Auth/auth_repoImpl.dart';
 import 'package:empowered_ai/src/data/services/storage_services/storage_services.dart';
 import 'package:empowered_ai/src/domain/repositories/AuthRepo/auth_repo.dart';
 import 'package:empowered_ai/src/presentation/screens/home/home_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import 'package:get/get.dart';
 
@@ -35,12 +38,20 @@ class AuthController extends GetxController {
 
       res.fold(
         (l) {
-          log(
-            "failed in response left l.msg:${l.message} statuscode :${l.code}",
+          Fluttertoast.showToast(
+            msg: l.message,
+            toastLength: Toast.LENGTH_SHORT,
+            gravity: ToastGravity.CENTER, // Better for web
+            timeInSecForIosWeb: 3,
+            backgroundColor: const Color(0xFF010029),
+            textColor: Colors.white,
+            fontSize: 14.0,
+            webPosition: "center", // web support
+            webBgColor: "#010029",
+            webShowClose: true,
           );
         },
         (R) async {
-          log("success in response right");
           await StorageService.saveTokens(accessToken: R['access_token']);
           Get.offAll(() => HomeScreen());
         },

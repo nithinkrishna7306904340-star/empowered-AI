@@ -20,18 +20,28 @@ class PersonalInfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(16),
       decoration: _cardDecoration(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            "Personal Information",
-            style: GoogleFonts.inter(
-              fontSize: 18,
-              fontWeight: FontWeight.w700,
-              color: const Color(0xff111C2D),
-            ),
+          Row(
+            children: [
+              SizedBox(
+                height: 16,
+                width: 16,
+                child: Image.asset("assets/images/personal_icon.png"),
+              ),
+              SizedBox(width: 4),
+              Text(
+                "Personal Information",
+                style: GoogleFonts.inter(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  color: const Color(0xff111C2D),
+                ),
+              ),
+            ],
           ),
 
           const SizedBox(height: 16),

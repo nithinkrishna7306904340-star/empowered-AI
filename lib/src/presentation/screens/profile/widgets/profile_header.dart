@@ -61,7 +61,7 @@ class ProfileHeaderCard extends StatelessWidget {
           ),
 
           const SizedBox(height: 16),
-          const Divider(),
+          const Divider(color: Color(0xffF3F4F6)),
           const SizedBox(height: 10),
 
           Row(

@@ -19,7 +19,10 @@ class AuthRepoImpl implements AuthRepo {
       final data = jsonEncode({"email": email, "password": passwd});
       final response = await DioClient.dio.post(url, data: data);
       if (response.statusCode == 200) {
-        return right({"access_token": response.data['access_token']});
+        return right({
+          "access_token": response.data['access_token'],
+          "refresh_token": response.data['refresh_token'],
+        });
       } else {
         return Left(Failure(message: "${response.statusMessage}"));
       }

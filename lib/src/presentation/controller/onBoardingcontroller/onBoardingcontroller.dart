@@ -5,39 +5,54 @@ import 'package:empowered_ai/src/presentation/screens/home/home_screen.dart';
 import 'package:empowered_ai/src/presentation/screens/landing_page/landing_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-
-import 'package:get/route_manager.dart';
-import 'package:get/state_manager.dart';
+import 'package:get/get.dart';
 
 class LandingPageController extends GetxController {
   var selectedTab = 0.obs;
-  RxnString acctoken = RxnString();
-  RxnString refreshtoken = RxnString();
 
-  void changeTab(int index) {
-    selectedTab.value = index;
-  }
+  RxnString accessToken = RxnString();
+  RxnString refreshToken = RxnString();
+
+  RxBool isLoading = true.obs;
 
   @override
   void onInit() {
     super.onInit();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      navigate();
-    });
+
+    checkLogin();
   }
 
-  Future<void> navigate() async {
+  Future<void> checkLogin() async {
     try {
-      acctoken.value = await StorageService.getAccessToken();
-      refreshtoken.value = await StorageService.getRefreshToken();
-      if (acctoken.value != null && refreshtoken.value != null) {
+      isLoading.value = true;
+
+      accessToken.value = await StorageService.getAccessToken();
+      refreshToken.value = await StorageService.getRefreshToken();
+
+      log("ACCESS TOKEN : ${accessToken.value}");
+      log("REFRESH TOKEN : ${refreshToken.value}");
+
+      await Future.delayed(const Duration(milliseconds: 300));
+
+      if (accessToken.value != null &&
+          accessToken.value!.isNotEmpty &&
+          refreshToken.value != null &&
+          refreshToken.value!.isNotEmpty) {
         Get.offAll(() => HomeScreen());
       } else {
-        log("token is empty need to login");
+        Get.offAll(() => LandingPage());
       }
     } catch (e) {
-      log("💥 Error in navigate():$e");
+      log("💥 Error in checkLogin(): $e");
+
+      Get.offAll(() => LandingPage());
+    } finally {
+      isLoading.value = false;
     }
+  }
+
+  void changeTab(int index) {
+    selectedTab.value = index;
   }
 
   void scrollToSection(GlobalKey key) {
@@ -50,23 +65,21 @@ class LandingPageController extends GetxController {
           duration: const Duration(milliseconds: 800),
           curve: Curves.easeInOut,
         );
-      } else {
-        log("scroll get's null");
       }
     } catch (e) {
-      log("💥 Error in scrollToSection():$e");
+      log("💥 Error in scrollToSection(): $e");
     }
   }
 
-  void logout() async {
+  Future<void> logout() async {
     try {
       EasyLoading.show();
-      await Future.delayed(Duration(seconds: 3));
+
       await StorageService.clear();
+
       Get.offAll(() => LandingPage());
     } catch (e) {
-      EasyLoading.dismiss();
-      log("⚠️ Error in logout():$e");
+      log("⚠️ Error in logout(): $e");
     } finally {
       EasyLoading.dismiss();
     }

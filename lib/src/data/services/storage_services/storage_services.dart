@@ -1,38 +1,62 @@
 import 'dart:developer';
 
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class StorageService {
-  static final _storage = FlutterSecureStorage();
+  StorageService._();
 
-  static const _accessTokenKey = 'access_token';
-  static const _refreshTokenKey = 'refresh_token';
+  static const _accessTokenKey = 'emp_access_tokenT1';
+  static const _refreshTokenKey = 'emp_refresh_tokenT2';
 
   static Future<void> saveTokens({
     String? accessToken,
     String? refreshToken,
   }) async {
     try {
+      final prefs = await SharedPreferences.getInstance();
+
       if (accessToken != null) {
-        await _storage.write(key: _accessTokenKey, value: accessToken);
+        await prefs.setString(_accessTokenKey, accessToken);
       }
+
       if (refreshToken != null) {
-        await _storage.write(key: _refreshTokenKey, value: refreshToken);
+        await prefs.setString(_refreshTokenKey, refreshToken);
       }
     } catch (e) {
-      log("error in saveTokens():$e");
+      log('saveTokens error: $e');
     }
   }
 
   static Future<String?> getAccessToken() async {
-    return await _storage.read(key: _accessTokenKey);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+
+      return prefs.getString(_accessTokenKey);
+    } catch (e) {
+      log('getAccessToken error: $e');
+      return null;
+    }
   }
 
   static Future<String?> getRefreshToken() async {
-    return await _storage.read(key: _refreshTokenKey);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+
+      return prefs.getString(_refreshTokenKey);
+    } catch (e) {
+      log('getRefreshToken error: $e');
+      return null;
+    }
   }
 
   static Future<void> clear() async {
-    await _storage.deleteAll();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+
+      await prefs.remove(_accessTokenKey);
+      await prefs.remove(_refreshTokenKey);
+    } catch (e) {
+      log('clear error: $e');
+    }
   }
 }

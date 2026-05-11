@@ -52,7 +52,10 @@ class AuthController extends GetxController {
           );
         },
         (R) async {
-          await StorageService.saveTokens(accessToken: R['access_token']);
+          await StorageService.saveTokens(
+            accessToken: R['access_token'],
+            refreshToken: R['refresh_token'],
+          );
           Get.offAll(() => HomeScreen());
         },
       );

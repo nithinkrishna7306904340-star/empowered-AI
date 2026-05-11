@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class StorageService {
@@ -18,7 +20,7 @@ class StorageService {
         await _storage.write(key: _refreshTokenKey, value: refreshToken);
       }
     } catch (e) {
-      print("error in saveTokens():$e");
+      log("error in saveTokens():$e");
     }
   }
 

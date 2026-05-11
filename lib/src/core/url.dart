@@ -1,7 +1,7 @@
 class Url {
   static String baseUrl =
       // 'https://wallace-telephony-web-assignment.trycloudflare.com';
-      'https://offers-helped-plan-korean.trycloudflare.com';
+      'https://spend-export-aluminium-penguin.trycloudflare.com';
   // 'http://18.206.215.68';
 
   static String login = 'auth/login';
@@ -31,4 +31,6 @@ class Url {
   static String enrollCourse(String courseId) {
     return 'courses/$courseId/enroll';
   }
+
+  static String requestPayment = "payment/create-order";
 }

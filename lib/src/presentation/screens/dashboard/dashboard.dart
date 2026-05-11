@@ -6,6 +6,7 @@ import 'package:empowered_ai/src/presentation/screens/dashboard/widgets/empty_da
 import 'package:empowered_ai/src/presentation/screens/dashboard/widgets/stat_card.dart';
 import 'package:empowered_ai/src/presentation/screens/dashboard/widgets/weak_area_card.dart';
 import 'package:empowered_ai/src/presentation/widgets/dropdown_selector.dart';
+import 'package:empowered_ai/src/presentation/widgets/nocourse.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -20,11 +21,9 @@ class DashboardScreen extends StatelessWidget {
     return Obx(() {
       final selected = ctrl.selectedCourse.value;
 
-      // 🔹 Initial loading
+      /// Initial loading
       if (selected == null) {
-        return const Center(
-          child: CircularProgressIndicator(color: Color(0xFF010029)),
-        );
+        return NoCoursesWidget();
       }
 
       final isEmpty = ctrl.recentScores.isEmpty;
@@ -32,14 +31,14 @@ class DashboardScreen extends StatelessWidget {
       return Container(
         color: Colors.white,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 24),
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 40),
 
-                // ── Header + Dropdown ───────────────
+                /// HEADER
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -67,15 +66,20 @@ class DashboardScreen extends StatelessWidget {
 
                 const SizedBox(height: 16),
 
-                // ── Dashboard Content ───────────────
+                /// CONTENT
                 if (ctrl.dashboardLoading.value)
                   const Center(
-                    child: CircularProgressIndicator(color: Color(0xFF010029)),
+                    child: Padding(
+                      padding: EdgeInsets.only(top: 40),
+                      child: CircularProgressIndicator(
+                        color: Color(0xFF010029),
+                      ),
+                    ),
                   )
                 else if (isEmpty)
                   const EmptyDashboard()
                 else ...[
-                  // ── Stats Cards ────────────────
+                  /// STATS
                   Row(
                     children: [
                       Expanded(
@@ -109,7 +113,7 @@ class DashboardScreen extends StatelessWidget {
 
                   const SizedBox(height: 24),
 
-                  // ── Mode Badge ────────────────
+                  /// MODE BADGE
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 12,
@@ -121,30 +125,57 @@ class DashboardScreen extends StatelessWidget {
                     ),
                     child: Text(
                       '🎓 ${selected.title} Preparation Mode',
-                      style: TextStyle(fontSize: 12, color: Color(0xFF3B5BDB)),
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Color(0xFF3B5BDB),
+                      ),
                     ),
                   ),
 
-                  const SizedBox(height: 50),
+                  const SizedBox(height: 40),
 
-                  // ── Bottom Section ─────────────
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (ctrl.dashboardweakAreas.isNotEmpty)
-                        Expanded(
-                          child: WeakAreasWidget(
-                            weakAreas: ctrl.dashboardweakAreas,
-                          ),
-                        ),
+                  /// RESPONSIVE BOTTOM SECTION
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final hasWeakAreas = ctrl.dashboardweakAreas.isNotEmpty;
 
-                      if (ctrl.dashboardweakAreas.isNotEmpty)
-                        const SizedBox(width: 16),
+                      /// enough space = horizontal
+                      final horizontal = constraints.maxWidth > 900;
 
-                      const Expanded(child: AIInsightsWidget()),
-                    ],
+                      if (horizontal) {
+                        return Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (hasWeakAreas)
+                              Expanded(
+                                child: WeakAreasWidget(
+                                  weakAreas: ctrl.dashboardweakAreas,
+                                ),
+                              ),
+
+                            if (hasWeakAreas) const SizedBox(width: 16),
+
+                            const Expanded(child: AIInsightsWidget()),
+                          ],
+                        );
+                      }
+
+                      /// less space = vertical
+                      return Column(
+                        children: [
+                          if (hasWeakAreas)
+                            WeakAreasWidget(weakAreas: ctrl.dashboardweakAreas),
+
+                          if (hasWeakAreas) const SizedBox(height: 16),
+
+                          const AIInsightsWidget(),
+                        ],
+                      );
+                    },
                   ),
                 ],
+
+                const SizedBox(height: 30),
               ],
             ),
           ),

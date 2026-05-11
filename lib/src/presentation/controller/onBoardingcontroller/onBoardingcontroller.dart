@@ -1,16 +1,18 @@
 import 'dart:developer';
 
 import 'package:empowered_ai/src/data/services/storage_services/storage_services.dart';
-import 'package:empowered_ai/src/presentation/screens/auth/auth.dart';
 import 'package:empowered_ai/src/presentation/screens/home/home_screen.dart';
+import 'package:empowered_ai/src/presentation/screens/landing_page/landing_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 import 'package:get/route_manager.dart';
 import 'package:get/state_manager.dart';
 
 class LandingPageController extends GetxController {
   var selectedTab = 0.obs;
-  RxnString token = RxnString();
+  RxnString acctoken = RxnString();
+  RxnString refreshtoken = RxnString();
 
   void changeTab(int index) {
     selectedTab.value = index;
@@ -26,8 +28,9 @@ class LandingPageController extends GetxController {
 
   Future<void> navigate() async {
     try {
-      token.value = await StorageService.getAccessToken();
-      if (token.value != null) {
+      acctoken.value = await StorageService.getAccessToken();
+      refreshtoken.value = await StorageService.getRefreshToken();
+      if (acctoken.value != null && refreshtoken.value != null) {
         Get.offAll(() => HomeScreen());
       } else {
         log("token is empty need to login");
@@ -55,7 +58,17 @@ class LandingPageController extends GetxController {
     }
   }
 
-  void logout() {
-    Get.offAll(() => Auth());
+  void logout() async {
+    try {
+      EasyLoading.show();
+      await Future.delayed(Duration(seconds: 3));
+      await StorageService.clear();
+      Get.offAll(() => LandingPage());
+    } catch (e) {
+      EasyLoading.dismiss();
+      log("⚠️ Error in logout():$e");
+    } finally {
+      EasyLoading.dismiss();
+    }
   }
 }

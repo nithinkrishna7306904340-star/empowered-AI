@@ -1,192 +1,290 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
-class CourseCard extends StatelessWidget {
+class Coursecard extends StatefulWidget {
+  final String tag;
+  final Color tagColor;
+  final Color tagBgColor;
   final String title;
   final String description;
-  final int totalQuestions;
+  final int lectureCount;
   final String duration;
-  final bool hasNegativeMarking;
-  final bool allSubjectsIncluded;
-  final bool isEnrolled;
-  final Color accentColor;
-  final VoidCallback? onStart;
+  final String price;
 
-  const CourseCard({
+  const Coursecard({
     super.key,
+    required this.tag,
+    required this.tagColor,
+    required this.tagBgColor,
     required this.title,
     required this.description,
-    required this.totalQuestions,
+    required this.lectureCount,
     required this.duration,
-    required this.accentColor,
-    this.hasNegativeMarking = true,
-    this.allSubjectsIncluded = true,
-    this.isEnrolled = false,
-    this.onStart,
+    required this.price,
+  });
+
+  @override
+  State<Coursecard> createState() => _CoursecardState();
+}
+
+class _CoursecardState extends State<Coursecard>
+    with SingleTickerProviderStateMixin {
+  bool _isHovered = false;
+  late AnimationController _controller;
+  late Animation<double> _elevationAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 200),
+    );
+    _elevationAnimation = Tween<double>(
+      begin: 1,
+      end: 8,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _onHover(bool hovering) {
+    setState(() => _isHovered = hovering);
+    if (hovering) {
+      _controller.forward();
+    } else {
+      _controller.reverse();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      onEnter: (_) => _onHover(true),
+      onExit: (_) => _onHover(false),
+      child: AnimatedBuilder(
+        animation: _elevationAnimation,
+        builder: (context, child) {
+          return Material(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            elevation: _elevationAnimation.value,
+            shadowColor: Colors.black.withOpacity(0.12),
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: const Color(0xFFE6E8EC), width: 1.13),
+              ),
+              child: child,
+            ),
+          );
+        },
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: () {},
+          splashColor: widget.tagBgColor,
+          highlightColor: widget.tagBgColor.withOpacity(0.3),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Tag chip
+                _TagChip(
+                  label: widget.tag,
+                  textColor: widget.tagColor,
+                  bgColor: widget.tagBgColor,
+                ),
+                const SizedBox(height: 10),
+
+                // Title
+                Text(
+                  widget.title,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF1A1A1A),
+                    height: 1.35,
+                    letterSpacing: -0.2,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 6),
+
+                // Description
+                Text(
+                  widget.description,
+                  style: const TextStyle(
+                    fontSize: 12.5,
+                    color: Color(0xFF6B7280),
+                    height: 1.5,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 12),
+
+                // Meta info row
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.play_circle_outline_rounded,
+                      size: 14,
+                      color: Color(0xFF9CA3AF),
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      '${widget.lectureCount} lectures',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Color(0xFF6B7280),
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    const Text(
+                      '·',
+                      style: TextStyle(color: Color(0xFF9CA3AF), fontSize: 12),
+                    ),
+                    const SizedBox(width: 4),
+                    const Icon(
+                      Icons.access_time_rounded,
+                      size: 14,
+                      color: Color(0xFF9CA3AF),
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      widget.duration,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Color(0xFF6B7280),
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 14),
+                const Divider(height: 1, color: Color(0xFFF3F4F6)),
+                const SizedBox(height: 14),
+
+                // Price + Enroll button
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(
+                      widget.price,
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                        color: Color(0xFF1A1A1A),
+                        letterSpacing: -0.5,
+                      ),
+                    ),
+                    _EnrollButton(accentColor: widget.tagColor),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TagChip extends StatelessWidget {
+  final String label;
+  final Color textColor;
+  final Color bgColor;
+
+  const _TagChip({
+    required this.label,
+    required this.textColor,
+    required this.bgColor,
   });
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = MediaQuery.of(context).size.width < 600;
-
     return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(10),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.06),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          /// LEFT ACCENT BAR
-          Container(
-            width: 4,
-            decoration: BoxDecoration(
-              color: accentColor,
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(10),
-                bottomLeft: Radius.circular(10),
-              ),
-            ),
-          ),
-
-          /// CONTENT
-          Expanded(
-            child: Padding(
-              padding: EdgeInsets.all(isMobile ? 10 : 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment:
-                    MainAxisAlignment.spaceBetween, // 👈 tight layout
-                children: [
-                  /// TOP CONTENT
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      /// TITLE
-                      Text(
-                        title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.inter(
-                          fontWeight: FontWeight.w700,
-                          fontSize: isMobile ? 15 : 16,
-                          color: const Color(0xff2F3850),
-                        ),
-                      ),
-
-                      const SizedBox(height: 4),
-
-                      /// DESCRIPTION
-                      Text(
-                        description,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.inter(
-                          fontWeight: FontWeight.w500,
-                          fontSize: isMobile ? 10 : 11,
-                          color: const Color(0xff999BA1),
-                        ),
-                      ),
-
-                      const SizedBox(height: 6),
-
-                      /// CHIPS
-                      Wrap(
-                        spacing: 4,
-                        runSpacing: 4,
-                        children: [
-                          _chip('$totalQuestions Q'),
-                          _chip(duration),
-                          if (hasNegativeMarking) _chip('Neg'),
-                          if (allSubjectsIncluded) _chip('All'),
-                        ],
-                      ),
-                    ],
-                  ),
-
-                  /// ACTION
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: isEnrolled
-                        ? _enrolledBadge()
-                        : ElevatedButton(
-                            onPressed: onStart,
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.red,
-                              foregroundColor: Colors.white,
-                              elevation: 0,
-                              padding: EdgeInsets.symmetric(
-                                horizontal: isMobile ? 10 : 12,
-                                vertical: 6,
-                              ),
-                              minimumSize: Size.zero,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                            ),
-                            child: Text(
-                              'Enroll',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w600,
-                                fontSize: isMobile ? 11 : 12,
-                              ),
-                            ),
-                          ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _enrolledBadge() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(6),
+        color: bgColor,
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        children: const [
-          Icon(Icons.check_circle, size: 14, color: Color(0xFF010029)),
-          SizedBox(width: 4),
+        children: [
+          Icon(Icons.science_rounded, size: 13, color: textColor),
+          const SizedBox(width: 4),
           Text(
-            "Enrolled",
+            label,
             style: TextStyle(
-              fontWeight: FontWeight.w600,
               fontSize: 12,
-              color: Color(0xFF010029),
+              fontWeight: FontWeight.w600,
+              color: textColor,
             ),
           ),
         ],
       ),
     );
   }
+}
 
-  Widget _chip(String label) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-      decoration: BoxDecoration(
-        color: const Color(0xffF2F4F6),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Text(
-        label,
-        style: GoogleFonts.inter(
-          fontWeight: FontWeight.w600,
-          fontSize: 10,
-          color: const Color(0xff9A9DA3),
+class _EnrollButton extends StatefulWidget {
+  final Color accentColor;
+  const _EnrollButton({required this.accentColor});
+
+  @override
+  State<_EnrollButton> createState() => _EnrollButtonState();
+}
+
+class _EnrollButtonState extends State<_EnrollButton> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTapDown: (_) => setState(() => _pressed = true),
+      onTapUp: (_) => setState(() => _pressed = false),
+      onTapCancel: () => setState(() => _pressed = false),
+      onTap: () {},
+      child: AnimatedScale(
+        scale: _pressed ? 0.94 : 1.0,
+        duration: const Duration(milliseconds: 120),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+          decoration: BoxDecoration(
+            color: widget.accentColor,
+            borderRadius: BorderRadius.circular(10),
+            boxShadow: [
+              BoxShadow(
+                color: widget.accentColor.withOpacity(0.35),
+                blurRadius: 8,
+                offset: const Offset(0, 3),
+              ),
+            ],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: const [
+              Text(
+                'Enroll',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 14,
+                  letterSpacing: 0.2,
+                ),
+              ),
+              SizedBox(width: 6),
+              Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 16),
+            ],
+          ),
         ),
       ),
     );

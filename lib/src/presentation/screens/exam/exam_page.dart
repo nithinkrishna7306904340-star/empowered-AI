@@ -3,11 +3,12 @@ import 'package:empowered_ai/src/presentation/controller/exam/exam_controller.da
 import 'package:empowered_ai/src/presentation/screens/exam/widgets/header.dart';
 import 'package:empowered_ai/src/presentation/screens/exam/widgets/qstn_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 import 'package:get/get.dart';
 
-class ExamPage extends StatelessWidget {
-  const ExamPage({super.key});
+class ExamPageview extends StatelessWidget {
+  const ExamPageview({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +64,9 @@ class ExamPage extends StatelessWidget {
                           ),
                         ),
                         onPressed: () {
-                          ctrl.submitExam();
+                          if (EasyLoading.isShow == false) {
+                            ctrl.submitExam();
+                          }
                         },
                         child: const Text(
                           "Submit Exam",

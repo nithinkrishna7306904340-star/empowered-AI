@@ -48,7 +48,7 @@ class ExamRepoimpl implements ExamRepo {
 
     try {
       final response = await DioClient.dio.post(url, data: answers);
-      log("resp:$response");
+
       if (response.statusCode == 200) {
         return right({
           "test_id": response.data['test_id'],
@@ -58,6 +58,7 @@ class ExamRepoimpl implements ExamRepo {
           "weak_areas": response.data['weak_areas'],
           "rank": response.data['rank'],
           "percentile": response.data['percentile'],
+          "mentor_advice": response.data['mentor_advice'],
         });
       } else {
         return Left(Failure(message: "${response.statusMessage}"));
@@ -67,7 +68,7 @@ class ExamRepoimpl implements ExamRepo {
       return left(
         Failure(
           message:
-              e.response?.data?['detail']?.toString() ??
+              e.response?.data?['message']?.toString() ??
               "Something went wrong!",
         ),
       );

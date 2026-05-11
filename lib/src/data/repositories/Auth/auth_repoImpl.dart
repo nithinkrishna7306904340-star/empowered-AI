@@ -63,7 +63,7 @@ class AuthRepoImpl implements AuthRepo {
       return left(
         Failure(
           message:
-              e.response?.data?['detail']?.toString() ??
+              e.response?.data?['message']?.toString() ??
               "Something went wrong!",
         ),
       );

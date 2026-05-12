@@ -1,3 +1,4 @@
+import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 class EmpoweredFooter extends StatelessWidget {
@@ -11,7 +12,7 @@ class EmpoweredFooter extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      color: const Color(0xFF0F1C36),
+      color: AppColors.navyDark,
       child: Stack(
         children: [
           Positioned.fill(child: CustomPaint(painter: _DotGridPainter())),

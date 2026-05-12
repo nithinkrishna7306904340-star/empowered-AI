@@ -1,3 +1,4 @@
+import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -6,9 +7,9 @@ class StartDiagnosticSection extends StatelessWidget {
 
   const StartDiagnosticSection({super.key, this.onStartPressed});
 
-  static const Color navy = Color(0xff1F2E4A);
-  static const Color red = Color(0xffE63946);
-  static const Color green = Color(0xff00D084);
+  static const Color navy = AppColors.navy;
+  static const Color red = AppColors.red;
+  static const Color green = AppColors.green;
 
   @override
   Widget build(BuildContext context) {

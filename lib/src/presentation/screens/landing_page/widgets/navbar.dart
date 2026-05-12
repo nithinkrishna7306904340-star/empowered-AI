@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 import 'package:empowered_ai/src/presentation/screens/auth/auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -28,7 +29,6 @@ class ResponsiveNavBar extends StatefulWidget {
 }
 
 class _ResponsiveNavBarState extends State<ResponsiveNavBar> {
-  final Color red = Colors.red;
   bool _isMenuOpen = false;
 
   void scrollTo(GlobalKey key) {
@@ -112,10 +112,11 @@ class _ResponsiveNavBarState extends State<ResponsiveNavBar> {
         ),
         const SizedBox(width: 10),
         Text(
-          "EmpowerED",
-          style: GoogleFonts.outfit(
-            fontWeight: FontWeight.w700,
-            fontSize: compact ? 18 : 20,
+          'EmpowerED',
+          style: GoogleFonts.playfairDisplay(
+            fontWeight: FontWeight.w900,
+            fontSize: compact ? 18 : 22,
+            color: AppColors.navy,
           ),
         ),
       ],
@@ -191,8 +192,9 @@ class _ResponsiveNavBarState extends State<ResponsiveNavBar> {
         child: Text(
           label,
           style: GoogleFonts.outfit(
-            color: Colors.black87,
-            fontWeight: FontWeight.w500,
+            color: AppColors.navy,
+            fontWeight: FontWeight.w600,
+            fontSize: 14,
           ),
         ),
       ),
@@ -206,18 +208,26 @@ class _ResponsiveNavBarState extends State<ResponsiveNavBar> {
       },
       child: Container(
         padding: EdgeInsets.symmetric(
-          horizontal: compact ? 12 : 20,
+          horizontal: compact ? 14 : 22,
           vertical: 10,
         ),
         decoration: BoxDecoration(
-          color: red,
-          borderRadius: BorderRadius.circular(8),
+          color: AppColors.red,
+          borderRadius: BorderRadius.circular(AppRadii.md),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.red.withValues(alpha: 0.25),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
         child: Text(
-          "Login →",
+          'Login →',
           style: GoogleFonts.outfit(
             color: Colors.white,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w700,
+            fontSize: 14,
           ),
         ),
       ),

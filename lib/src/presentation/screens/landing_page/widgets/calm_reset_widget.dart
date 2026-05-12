@@ -1,14 +1,15 @@
+import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class CalmResetWidget extends StatelessWidget {
   const CalmResetWidget({super.key});
 
-  final Color navy = const Color(0xff1F2E4A);
+  final Color navy = AppColors.navy;
   final Color navyLight = const Color(0xff253554);
   final Color navyCard = const Color(0xff1A2740);
   final Color navyBorder = const Color(0xff2E4060);
-  final Color green = const Color(0xff00D084);
+  final Color green = AppColors.green;
   final Color greenDim = const Color(0xff00A868);
   final Color white = const Color(0xffEEF2F0);
   final Color muted = const Color(0xff7A93B8);

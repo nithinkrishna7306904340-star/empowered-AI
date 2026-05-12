@@ -8,9 +8,9 @@ import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 
 //   const HeroSection({super.key, this.onStartDiagnostic, this.onSeeHowWorks});
 
-//   final Color navy = const Color(0xff1F2E4A);
-//   final Color red = const Color(0xffE63946);
-//   final Color green = const Color(0xff00D084);
+//   final Color navy = const AppColors.navy;
+//   final Color red = const AppColors.red;
+//   final Color green = const AppColors.green;
 
 //   @override
 //   Widget build(BuildContext context) {

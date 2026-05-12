@@ -1,3 +1,4 @@
+import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -5,13 +6,13 @@ class RealStudentsSection extends StatelessWidget {
   const RealStudentsSection({super.key});
 
   static const Color _pageBg = Color(0xffFAF7F2);
-  static const Color _navy = Color(0xff1F2E4A);
+  static const Color _navy = AppColors.navy;
   static const Color _navyDeep = Color(0xff152035);
   static const Color _muted = Color(0xff7A8FA8);
   static const Color _cardBg = Color(0xffFFFFFF);
   static const Color _border = Color(0xffE8EAF0);
   static const Color _green = Color(0xff00A86B);
-  static const Color _red = Color(0xffE63946);
+  static const Color _red = AppColors.red;
 
   @override
   Widget build(BuildContext context) {

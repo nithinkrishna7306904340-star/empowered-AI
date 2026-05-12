@@ -1,14 +1,15 @@
+import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class IntelligentLearningSection extends StatelessWidget {
   IntelligentLearningSection({super.key});
 
-  final Color navy = const Color(0xff1F2E4A);
+  final Color navy = AppColors.navy;
   final Color navyLight = const Color(0xff253554);
   final Color navyCard = const Color(0xff1A2740);
   final Color navyDeep = const Color(0xff152035);
-  final Color red = const Color(0xffE63946);
+  final Color red = AppColors.red;
   final Color white = const Color(0xffFFFFFF);
   final Color muted = const Color(0xff8A9BB8);
   final Color cardBg = const Color(0xffF7F8FC);

@@ -1,3 +1,4 @@
+import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -11,8 +12,8 @@ class ChooseYourPathSection extends StatelessWidget {
     this.onBrowseCourses,
   });
 
-  static const Color _red = Color(0xffE63946);
-  static const Color _greenAccent = Color(0xff00D084);
+  static const Color _red = AppColors.red;
+  static const Color _greenAccent = AppColors.green;
   static const Color _white = Color(0xffFFFFFF);
   static const Color _muted = Color(0xff8A9BB8);
   static const Color _mutedGreen = Color(0xffA8C8BC);
@@ -92,7 +93,7 @@ class ChooseYourPathSection extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [Color(0xff1A2640), Color(0xff1F2E4A), Color(0xff1E2A45)],
+              colors: [AppColors.navyDark, AppColors.navy, AppColors.navyMid],
             ),
           ),
           padding: EdgeInsets.symmetric(horizontal: hPad, vertical: vPad),

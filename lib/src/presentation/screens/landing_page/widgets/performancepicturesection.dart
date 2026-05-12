@@ -1,3 +1,4 @@
+import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -39,14 +40,14 @@ class PerformancePictureSection extends StatelessWidget {
             desc:
                 "Understand your relative performance by subject, section, and overall — with trend tracking over time.",
             badge: "Top 28%",
-            color: Color(0xffE63946),
+            color: AppColors.red,
           ),
           _CardData(
             icon: "🧠",
             title: "AI Weak Area Analysis",
             desc: "AI pinpoints the exact chapters dragging your rank down.",
             badge: "Physics Ch. 4, 7",
-            color: Color(0xff00D084),
+            color: AppColors.green,
           ),
           _CardData(
             icon: "🤖",
@@ -177,7 +178,7 @@ class PerformancePictureSection extends StatelessWidget {
                 style: GoogleFonts.playfairDisplay(
                   fontSize: titleSize,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xff1F2E4A),
+                  color: AppColors.navy,
                 ),
               ),
 
@@ -253,7 +254,7 @@ class _HoverCardState extends State<HoverCard> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
         transform: isHover
-            ? (Matrix4.identity()..translate(0, -8))
+            ? Matrix4.translationValues(0, -8, 0)
             : Matrix4.identity(),
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
@@ -282,7 +283,7 @@ class _HoverCardState extends State<HoverCard> {
               style: GoogleFonts.outfit(
                 fontWeight: FontWeight.w600,
                 fontSize: 16,
-                color: const Color(0xff1F2E4A),
+                color: AppColors.navy,
               ),
             ),
 

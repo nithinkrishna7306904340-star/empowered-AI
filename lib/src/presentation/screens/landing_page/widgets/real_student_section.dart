@@ -169,7 +169,7 @@ class _StatsRow extends StatelessWidget {
       border: Border.all(color: RealStudentsSection._border),
       boxShadow: [
         BoxShadow(
-          color: Colors.black.withOpacity(0.04),
+          color: Colors.black.withValues(alpha: 0.04),
           blurRadius: 16,
           offset: const Offset(0, 4),
         ),
@@ -356,7 +356,7 @@ class _TestimonialCard extends StatelessWidget {
         border: Border.all(color: border),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 16,
             offset: const Offset(0, 4),
           ),
@@ -437,9 +437,9 @@ class _TestimonialCard extends StatelessWidget {
           // Container(
           //   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           //   decoration: BoxDecoration(
-          //     color: badgeColor.withOpacity(0.08),
+          //     color: badgeColor.withValues(alpha: 0.08),
           //     borderRadius: BorderRadius.circular(50),
-          //     border: Border.all(color: badgeColor.withOpacity(0.2)),
+          //     border: Border.all(color: badgeColor.withValues(alpha: 0.2)),
           //   ),
           //   child: Row(
           //     mainAxisSize: MainAxisSize.min,
@@ -460,9 +460,9 @@ class _TestimonialCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
-              color: badgeColor.withOpacity(0.08),
+              color: badgeColor.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(50),
-              border: Border.all(color: badgeColor.withOpacity(0.2)),
+              border: Border.all(color: badgeColor.withValues(alpha: 0.2)),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,

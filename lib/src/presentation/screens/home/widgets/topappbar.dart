@@ -211,14 +211,14 @@ class _MenuItem extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(10),
           hoverColor: _kNavBgHover,
-          splashColor: _kAccent.withOpacity(0.15),
+          splashColor: _kAccent.withValues(alpha: 0.15),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             decoration: BoxDecoration(
               color: isActive ? _kNavBgHover : Colors.transparent,
               borderRadius: BorderRadius.circular(10),
               border: isActive
-                  ? Border.all(color: _kAccent.withOpacity(0.25), width: 1)
+                  ? Border.all(color: _kAccent.withValues(alpha: 0.25), width: 1)
                   : null,
             ),
             child: ClipRect(

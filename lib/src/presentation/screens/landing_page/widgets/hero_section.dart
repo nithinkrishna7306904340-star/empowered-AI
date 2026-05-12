@@ -64,7 +64,7 @@ import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 //         Container(
 //           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
 //           decoration: BoxDecoration(
-//             color: Colors.green.withOpacity(.2),
+//             color: Colors.green.withValues(alpha: .2),
 //             borderRadius: BorderRadius.circular(20),
 //           ),
 //           child: Text(
@@ -213,7 +213,7 @@ import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 //       child: Container(
 //         padding: const EdgeInsets.all(16),
 //         decoration: BoxDecoration(
-//           color: Colors.white.withOpacity(.08),
+//           color: Colors.white.withValues(alpha: .08),
 //           borderRadius: BorderRadius.circular(12),
 //         ),
 //         child: Column(
@@ -242,7 +242,7 @@ import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 //       width: double.infinity,
 //       padding: const EdgeInsets.all(18),
 //       decoration: BoxDecoration(
-//         color: Colors.white.withOpacity(.08),
+//         color: Colors.white.withValues(alpha: .08),
 //         borderRadius: BorderRadius.circular(14),
 //       ),
 //       child: Row(
@@ -251,7 +251,7 @@ import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 //             width: 40,
 //             height: 40,
 //             decoration: BoxDecoration(
-//               color: Colors.white.withOpacity(.1),
+//               color: Colors.white.withValues(alpha: .1),
 //               borderRadius: BorderRadius.circular(10),
 //             ),
 //           ),
@@ -333,10 +333,10 @@ class HeroSection extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           decoration: BoxDecoration(
-            color: AppColors.green.withOpacity(0.18),
+            color: AppColors.green.withValues(alpha: 0.18),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: AppColors.greenLight.withOpacity(0.28),
+              color: AppColors.greenLight.withValues(alpha: 0.28),
               width: 1,
             ),
           ),
@@ -480,7 +480,7 @@ class HeroSection extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(.08),
+          color: Colors.white.withValues(alpha: .08),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Column(
@@ -506,7 +506,7 @@ class HeroSection extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(.08),
+        color: Colors.white.withValues(alpha: .08),
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
@@ -515,7 +515,7 @@ class HeroSection extends StatelessWidget {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(.1),
+              color: Colors.white.withValues(alpha: .1),
               borderRadius: BorderRadius.circular(10),
             ),
           ),

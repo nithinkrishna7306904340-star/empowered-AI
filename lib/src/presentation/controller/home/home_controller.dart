@@ -1,5 +1,4 @@
 import 'dart:developer';
-import 'dart:ui';
 
 import 'package:empowered_ai/src/data/models/course_model.dart';
 import 'package:empowered_ai/src/data/models/enrolled_course.dart';

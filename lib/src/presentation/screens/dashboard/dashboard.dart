@@ -142,7 +142,7 @@ class DashboardScreen extends StatelessWidget {
                       color: AppColors.iconBgNavy,
                       borderRadius: BorderRadius.circular(AppRadii.pill),
                       border: Border.all(
-                        color: AppColors.navy.withOpacity(0.18),
+                        color: AppColors.navy.withValues(alpha: 0.18),
                         width: 1,
                       ),
                     ),

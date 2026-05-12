@@ -36,7 +36,7 @@ class CalmCorner extends StatelessWidget {
                     borderRadius: BorderRadius.circular(AppRadii.xl),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.green.withOpacity(0.25),
+                        color: AppColors.green.withValues(alpha: 0.25),
                         blurRadius: 30,
                         offset: const Offset(0, 12),
                       ),
@@ -51,7 +51,7 @@ class CalmCorner extends StatelessWidget {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.15),
+                          color: Colors.white.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
@@ -78,7 +78,7 @@ class CalmCorner extends StatelessWidget {
                       Text(
                         'A space to reset before your next test. Step away from the questions, regulate your focus, and come back stronger.',
                         style: GoogleFonts.outfit(
-                          color: Colors.white.withOpacity(0.75),
+                          color: Colors.white.withValues(alpha: 0.75),
                           fontSize: 14,
                           height: 1.6,
                         ),

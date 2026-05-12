@@ -138,7 +138,7 @@ class Courses extends StatelessWidget {
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: regulars.length,
                             padding: EdgeInsets.zero,
-                            separatorBuilder: (_, __) => SizedBox(height: gap),
+                            separatorBuilder: (_, _) => SizedBox(height: gap),
                             itemBuilder: (_, i) {
                               final c = regulars[i];
                               return Coursecard(
@@ -203,7 +203,7 @@ class _FilterBar extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: hPad),
           scrollDirection: Axis.horizontal,
           itemCount: ctrl.filters.length,
-          separatorBuilder: (_, __) => const SizedBox(width: 8),
+          separatorBuilder: (_, _) => const SizedBox(width: 8),
           itemBuilder: (_, index) {
             final filter = ctrl.filters[index];
             final isSelected = ctrl.selectedFilter.value == filter;

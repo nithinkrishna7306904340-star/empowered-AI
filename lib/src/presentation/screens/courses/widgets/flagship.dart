@@ -66,7 +66,7 @@ class _FlagshipCardState extends State<FlagshipCard> {
           borderRadius: BorderRadius.circular(AppRadii.xl),
           boxShadow: [
             BoxShadow(
-              color: colors[0].withOpacity(_hovered ? 0.45 : 0.28),
+              color: colors[0].withValues(alpha: _hovered ? 0.45 : 0.28),
               blurRadius: _hovered ? 28 : 18,
               offset: Offset(0, _hovered ? 12 : 6),
             ),
@@ -85,7 +85,7 @@ class _FlagshipCardState extends State<FlagshipCard> {
                   height: 200,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Colors.white.withOpacity(0.05),
+                    color: Colors.white.withValues(alpha: 0.05),
                   ),
                 ),
               ),
@@ -137,7 +137,7 @@ class _FlagshipCardState extends State<FlagshipCard> {
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
             fontFamily: 'Outfit',
-            color: Colors.white.withOpacity(0.65),
+            color: Colors.white.withValues(alpha: 0.65),
             fontSize: 13,
             height: 1.6,
           ),
@@ -171,7 +171,7 @@ class _FlagshipCardState extends State<FlagshipCard> {
                 '/ year',
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  color: Colors.white.withOpacity(0.5),
+                  color: Colors.white.withValues(alpha: 0.5),
                   fontSize: 12,
                   fontWeight: FontWeight.w400,
                 ),
@@ -204,7 +204,7 @@ class _FlagshipCardState extends State<FlagshipCard> {
           textAlign: TextAlign.end,
           style: TextStyle(
             fontFamily: 'Outfit',
-            color: Colors.white.withOpacity(0.4),
+            color: Colors.white.withValues(alpha: 0.4),
             fontSize: 11,
           ),
         ),
@@ -226,7 +226,7 @@ class _FlagshipBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 4),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.15),
+        color: Colors.white.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
@@ -255,14 +255,14 @@ class _MetaItem extends StatelessWidget {
         Icon(
           Icons.check_rounded,
           size: 14,
-          color: Colors.white.withOpacity(0.55),
+          color: Colors.white.withValues(alpha: 0.55),
         ),
         const SizedBox(width: 5),
         Text(
           label,
           style: TextStyle(
             fontFamily: 'Outfit',
-            color: Colors.white.withOpacity(0.55),
+            color: Colors.white.withValues(alpha: 0.55),
             fontSize: 12,
           ),
         ),

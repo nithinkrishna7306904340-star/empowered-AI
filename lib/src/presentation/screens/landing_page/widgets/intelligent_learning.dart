@@ -173,9 +173,9 @@ class _LiveAiPanel extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
-              color: red.withOpacity(0.2),
+              color: red.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(50),
-              border: Border.all(color: red.withOpacity(0.4)),
+              border: Border.all(color: red.withValues(alpha: 0.4)),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -249,7 +249,7 @@ class _LiveAiPanel extends StatelessWidget {
               decoration: BoxDecoration(
                 color: navyLight,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.white.withOpacity(0.08)),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
               ),
               child: Text(
                 'What NEET PG question pattern does this map to?',
@@ -357,7 +357,7 @@ class _UserBubble extends StatelessWidget {
     decoration: BoxDecoration(
       color: navyLight,
       borderRadius: BorderRadius.circular(12),
-      border: Border.all(color: Colors.white.withOpacity(0.08)),
+      border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
     ),
     child: Text(
       text,
@@ -376,7 +376,7 @@ class _AiBubble extends StatelessWidget {
     decoration: BoxDecoration(
       color: navyCard,
       borderRadius: BorderRadius.circular(12),
-      border: Border.all(color: Colors.white.withOpacity(0.05)),
+      border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
     ),
     child: richText,
   );
@@ -553,12 +553,12 @@ class _FeatureCardState extends State<_FeatureCard> {
           color: _hovered ? Colors.white : widget.cardBg,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: _hovered ? widget.navy.withOpacity(0.15) : widget.cardBorder,
+            color: _hovered ? widget.navy.withValues(alpha: 0.15) : widget.cardBorder,
           ),
           boxShadow: _hovered
               ? [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.08),
+                    color: Colors.black.withValues(alpha: 0.08),
                     blurRadius: 16,
                     offset: const Offset(0, 4),
                   ),
@@ -648,9 +648,9 @@ class _AiProgramCardState extends State<_AiProgramCard> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
-              color: widget.red.withOpacity(0.2),
+              color: widget.red.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(50),
-              border: Border.all(color: widget.red.withOpacity(0.35)),
+              border: Border.all(color: widget.red.withValues(alpha: 0.35)),
             ),
             child: Text(
               'AI PROGRAM',
@@ -695,10 +695,10 @@ class _AiProgramCardState extends State<_AiProgramCard> {
                           vertical: 7,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.07),
+                          color: Colors.white.withValues(alpha: 0.07),
                           borderRadius: BorderRadius.circular(50),
                           border: Border.all(
-                            color: Colors.white.withOpacity(0.12),
+                            color: Colors.white.withValues(alpha: 0.12),
                           ),
                         ),
                         child: Text(
@@ -725,7 +725,7 @@ class _AiProgramCardState extends State<_AiProgramCard> {
                 borderRadius: BorderRadius.circular(50),
                 boxShadow: [
                   BoxShadow(
-                    color: widget.red.withOpacity(_hovered ? 0.45 : 0.25),
+                    color: widget.red.withValues(alpha: _hovered ? 0.45 : 0.25),
                     blurRadius: 20,
                     offset: const Offset(0, 5),
                   ),

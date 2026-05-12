@@ -36,8 +36,8 @@ class ChooseYourPathSection extends StatelessWidget {
         final aiCard = _PathCard(
           tagLabel: 'NEED GUIDANCE',
           tagColor: _red,
-          tagBg: _red.withOpacity(0.2),
-          tagBorder: _red.withOpacity(0.4),
+          tagBg: _red.withValues(alpha: 0.2),
+          tagBorder: _red.withValues(alpha: 0.4),
           gradientColors: const [
             Color(0xff1E3060),
             Color(0xff2A2060),
@@ -63,8 +63,8 @@ class ChooseYourPathSection extends StatelessWidget {
         final coursesCard = _PathCard(
           tagLabel: 'NEED STRUCTURE',
           tagColor: _greenAccent,
-          tagBg: _greenAccent.withOpacity(0.12),
-          tagBorder: _greenAccent.withOpacity(0.3),
+          tagBg: _greenAccent.withValues(alpha: 0.12),
+          tagBorder: _greenAccent.withValues(alpha: 0.3),
           gradientColors: const [
             Color(0xff0F4A32),
             Color(0xff135A3A),
@@ -270,7 +270,7 @@ class _PathCardState extends State<_PathCard> {
                     child: Text(
                       b,
                       style: GoogleFonts.inter(
-                        color: Colors.white.withOpacity(0.85),
+                        color: Colors.white.withValues(alpha: 0.85),
                         fontSize: 13,
                         height: 1.5,
                       ),
@@ -294,8 +294,8 @@ class _PathCardState extends State<_PathCard> {
                 borderRadius: BorderRadius.circular(50),
                 boxShadow: [
                   BoxShadow(
-                    color: widget.ctaColor.withOpacity(
-                      _ctaHovered ? 0.45 : 0.25,
+                    color: widget.ctaColor.withValues(
+                      alpha: _ctaHovered ? 0.45 : 0.25,
                     ),
                     blurRadius: 20,
                     offset: const Offset(0, 5),

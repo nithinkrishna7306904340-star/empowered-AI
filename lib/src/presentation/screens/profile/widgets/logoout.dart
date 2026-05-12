@@ -40,7 +40,7 @@ class LogoutSessionCard extends StatelessWidget {
                 'Clear active session from this device',
                 style: GoogleFonts.outfit(
                   fontSize: 12,
-                  color: AppColors.red.withOpacity(0.85),
+                  color: AppColors.red.withValues(alpha: 0.85),
                 ),
               ),
             ],
@@ -103,7 +103,7 @@ class _LogoutButtonState extends State<_LogoutButton> {
               borderRadius: BorderRadius.circular(AppRadii.sm),
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.red.withOpacity(0.25),
+                  color: AppColors.red.withValues(alpha: 0.25),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),

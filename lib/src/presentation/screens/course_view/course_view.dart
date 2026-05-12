@@ -501,7 +501,7 @@ class _StickyPurchaseCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.10),
+            color: Colors.black.withValues(alpha: 0.10),
             blurRadius: 24,
             offset: const Offset(0, 8),
           ),
@@ -613,7 +613,7 @@ class _BottomActionBar extends StatelessWidget {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.10),
+            color: Colors.black.withValues(alpha: 0.10),
             blurRadius: 12,
             offset: const Offset(0, -4),
           ),
@@ -734,7 +734,7 @@ class _PurchaseButton extends StatelessWidget {
           ),
           style: ElevatedButton.styleFrom(
             backgroundColor: const Color(0xFF010029),
-            disabledBackgroundColor: const Color(0xFF010029).withOpacity(0.6),
+            disabledBackgroundColor: const Color(0xFF010029).withValues(alpha: 0.6),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
             ),
@@ -787,7 +787,7 @@ class _PurchaseButton extends StatelessWidget {
                 backgroundColor: const Color(0xFF010029),
                 disabledBackgroundColor: const Color(
                   0xFF010029,
-                ).withOpacity(0.6),
+                ).withValues(alpha: 0.6),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -909,7 +909,7 @@ class _FreeTrialButton extends StatelessWidget {
                 backgroundColor: const Color(0xFF010029),
                 disabledBackgroundColor: const Color(
                   0xFF010029,
-                ).withOpacity(0.6),
+                ).withValues(alpha: 0.6),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),

@@ -141,7 +141,7 @@ class HowEmpoweredWorksSection extends StatelessWidget {
             color: item.$2,
             shape: BoxShape.circle,
             boxShadow: [
-              BoxShadow(color: item.$2.withOpacity(.3), blurRadius: 20),
+              BoxShadow(color: item.$2.withValues(alpha: .3), blurRadius: 20),
             ],
           ),
           child: Center(

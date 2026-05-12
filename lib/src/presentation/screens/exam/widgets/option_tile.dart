@@ -36,12 +36,12 @@ class OptionTile extends StatelessWidget {
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: isSelected
-              ? AppColors.red.withOpacity(0.06)
+              ? AppColors.red.withValues(alpha: 0.06)
               : Colors.white,
           borderRadius: BorderRadius.circular(AppRadii.md),
           border: Border.all(
             color: isSelected
-                ? AppColors.red.withOpacity(0.35)
+                ? AppColors.red.withValues(alpha: 0.35)
                 : AppColors.border,
             width: isSelected ? 1.5 : 1,
           ),
@@ -78,7 +78,7 @@ class OptionTile extends StatelessWidget {
               height: 26,
               decoration: BoxDecoration(
                 color: isSelected
-                    ? AppColors.red.withOpacity(0.12)
+                    ? AppColors.red.withValues(alpha: 0.12)
                     : AppColors.surfaceMuted,
                 borderRadius: BorderRadius.circular(AppRadii.sm),
               ),

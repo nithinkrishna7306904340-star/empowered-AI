@@ -55,7 +55,7 @@ class ImprovementJourneyHero extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: RadialGradient(
                   colors: [
-                    const Color(0xFFBB2070).withOpacity(0.38),
+                    const Color(0xFFBB2070).withValues(alpha: 0.38),
                     Colors.transparent,
                   ],
                 ),
@@ -73,7 +73,7 @@ class ImprovementJourneyHero extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: RadialGradient(
                   colors: [
-                    const Color(0xFF1565C0).withOpacity(0.2),
+                    const Color(0xFF1565C0).withValues(alpha: 0.2),
                     Colors.transparent,
                   ],
                 ),
@@ -95,10 +95,10 @@ class ImprovementJourneyHero extends StatelessWidget {
                   vertical: 6,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFF5272).withOpacity(0.12),
+                  color: const Color(0xFFFF5272).withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: const Color(0xFFFF5272).withOpacity(0.35),
+                    color: const Color(0xFFFF5272).withValues(alpha: 0.35),
                     width: 1,
                   ),
                 ),
@@ -231,7 +231,7 @@ class _PrimaryBtn extends StatelessWidget {
       borderColor: Colors.white,
       borderWidth: 2.0,
       shadow: BoxShadow(
-        color: const Color(0xFFFF3055).withOpacity(0.28),
+        color: const Color(0xFFFF3055).withValues(alpha: 0.28),
         blurRadius: 24,
         spreadRadius: 0,
         offset: const Offset(0, 8),
@@ -250,7 +250,7 @@ class _PrimaryBtn extends StatelessWidget {
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFFEE1133).withOpacity(0.5),
+                  color: const Color(0xFFEE1133).withValues(alpha: 0.5),
                   blurRadius: 8,
                   spreadRadius: 1,
                 ),
@@ -352,8 +352,8 @@ class _HeroButton extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
           onTap: onTap,
-          splashColor: Colors.white.withOpacity(0.08),
-          highlightColor: Colors.white.withOpacity(0.04),
+          splashColor: Colors.white.withValues(alpha: 0.08),
+          highlightColor: Colors.white.withValues(alpha: 0.04),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 18),
             child: child,
@@ -397,7 +397,7 @@ class _DotGridPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.white.withOpacity(0.04)
+      ..color = Colors.white.withValues(alpha: 0.04)
       ..style = PaintingStyle.fill;
 
     const spacing = 28.0;

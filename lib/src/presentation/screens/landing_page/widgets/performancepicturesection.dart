@@ -261,7 +261,7 @@ class _HoverCardState extends State<HoverCard> {
           borderRadius: BorderRadius.circular(18),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(isHover ? .15 : .05),
+              color: Colors.black.withValues(alpha: isHover ? .15 : .05),
               blurRadius: isHover ? 25 : 10,
               offset: const Offset(0, 10),
             ),
@@ -299,7 +299,7 @@ class _HoverCardState extends State<HoverCard> {
               height: 40,
               width: 60,
               decoration: BoxDecoration(
-                color: widget.color.withOpacity(.15),
+                color: widget.color.withValues(alpha: .15),
                 borderRadius: BorderRadius.circular(6),
               ),
             ),
@@ -309,7 +309,7 @@ class _HoverCardState extends State<HoverCard> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
               decoration: BoxDecoration(
-                color: widget.color.withOpacity(.12),
+                color: widget.color.withValues(alpha: .12),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(

@@ -35,7 +35,7 @@ class EmpoweredFooter extends StatelessWidget {
               ),
 
               Divider(
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: 0.1),
                 height: 1,
                 thickness: 1,
               ),
@@ -354,7 +354,7 @@ class _DotGridPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.white.withOpacity(0.03)
+      ..color = Colors.white.withValues(alpha: 0.03)
       ..style = PaintingStyle.fill;
     const spacing = 28.0;
     for (double x = 0; x < size.width; x += spacing) {

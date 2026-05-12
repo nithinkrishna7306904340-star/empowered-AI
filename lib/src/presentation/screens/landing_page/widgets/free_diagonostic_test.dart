@@ -81,7 +81,7 @@ class StartDiagnosticSection extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           decoration: BoxDecoration(
-            color: Colors.green.withOpacity(.15),
+            color: Colors.green.withValues(alpha: .15),
             borderRadius: BorderRadius.circular(20),
           ),
           child: Text(
@@ -141,7 +141,7 @@ class StartDiagnosticSection extends StatelessWidget {
               color: red,
               borderRadius: BorderRadius.circular(12),
               boxShadow: [
-                BoxShadow(color: red.withOpacity(.4), blurRadius: 20),
+                BoxShadow(color: red.withValues(alpha: .4), blurRadius: 20),
               ],
             ),
             child: Row(
@@ -177,7 +177,7 @@ class StartDiagnosticSection extends StatelessWidget {
             width: isMobile ? 36 : 40,
             height: isMobile ? 36 : 40,
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(.08),
+              color: Colors.white.withValues(alpha: .08),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Center(
@@ -203,7 +203,7 @@ class StartDiagnosticSection extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(.05),
+        color: Colors.white.withValues(alpha: .05),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -226,7 +226,7 @@ class StartDiagnosticSection extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: Colors.teal.withOpacity(.2),
+              color: Colors.teal.withValues(alpha: .2),
               borderRadius: BorderRadius.circular(14),
             ),
             child: Column(

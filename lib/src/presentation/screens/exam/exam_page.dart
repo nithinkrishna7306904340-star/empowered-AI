@@ -59,7 +59,7 @@ class ExamPageview extends StatelessWidget {
                           backgroundColor: AppColors.red,
                           foregroundColor: Colors.white,
                           elevation: 0,
-                          shadowColor: AppColors.red.withOpacity(0.3),
+                          shadowColor: AppColors.red.withValues(alpha: 0.3),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(AppRadii.md),
                           ),

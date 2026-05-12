@@ -61,10 +61,10 @@ class HeaderCard extends StatelessWidget {
                   vertical: 6,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.green.withOpacity(0.1),
+                  color: AppColors.green.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(AppRadii.pill),
                   border: Border.all(
-                    color: AppColors.green.withOpacity(0.3),
+                    color: AppColors.green.withValues(alpha: 0.3),
                     width: 1,
                   ),
                 ),

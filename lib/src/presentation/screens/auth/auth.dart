@@ -53,7 +53,7 @@ class Auth extends StatelessWidget {
                   boxShadow: [
                     BoxShadow(
                       blurRadius: 60,
-                      color: Colors.black.withOpacity(0.25),
+                      color: Colors.black.withValues(alpha: 0.25),
                       offset: const Offset(0, 16),
                     ),
                   ],
@@ -389,7 +389,7 @@ class Auth extends StatelessWidget {
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadii.sm),
           borderSide: BorderSide(
-            color: AppColors.navy.withOpacity(0.1),
+            color: AppColors.navy.withValues(alpha: 0.1),
             width: 1.5,
           ),
         ),
@@ -413,7 +413,7 @@ class Auth extends StatelessWidget {
         onPressed: loading ? null : onTap,
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.red,
-          disabledBackgroundColor: AppColors.red.withOpacity(0.7),
+          disabledBackgroundColor: AppColors.red.withValues(alpha: 0.7),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppRadii.md),
           ),

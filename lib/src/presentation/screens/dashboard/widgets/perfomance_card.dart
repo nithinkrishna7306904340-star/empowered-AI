@@ -34,19 +34,19 @@ class PerformanceCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           // BoxShadow(
-          //   color: Colors.black.withOpacity(0.06),
+          //   color: Colors.black.withValues(alpha: 0.06),
           //   blurRadius: 20,
           //   offset: const Offset(0, 4),
           // ),
           // BoxShadow(
-          //   color: Colors.black.withOpacity(0.04),
+          //   color: Colors.black.withValues(alpha: 0.04),
           //   blurRadius: 6,
           //   offset: const Offset(0, 1),
           // ),
 
           // soft ambient
           BoxShadow(
-            color: Colors.black.withOpacity(0.08),
+            color: Colors.black.withValues(alpha: 0.08),
             blurRadius: 24,
             spreadRadius: -4,
             offset: const Offset(0, 10),
@@ -54,7 +54,7 @@ class PerformanceCard extends StatelessWidget {
 
           // sharp depth (edge definition)
           BoxShadow(
-            color: Colors.black.withOpacity(0.06),
+            color: Colors.black.withValues(alpha: 0.06),
             blurRadius: 8,
             spreadRadius: 0,
             offset: const Offset(0, 4),
@@ -62,7 +62,7 @@ class PerformanceCard extends StatelessWidget {
 
           // subtle top highlight (premium feel)
           BoxShadow(
-            color: Colors.white.withOpacity(0.9),
+            color: Colors.white.withValues(alpha: 0.9),
             blurRadius: 6,
             spreadRadius: -2,
             offset: const Offset(0, -2),
@@ -115,9 +115,9 @@ class PerformanceCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: _kStrong.withOpacity(0.1),
+                color: _kStrong.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: _kStrong.withOpacity(0.3)),
+                border: Border.all(color: _kStrong.withValues(alpha: 0.3)),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -148,12 +148,12 @@ class PerformanceCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: _kAccent.withOpacity(0.04),
+                color: _kAccent.withValues(alpha: 0.04),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: _kAccent.withOpacity(0.15)),
+                border: Border.all(color: _kAccent.withValues(alpha: 0.15)),
                 boxShadow: [
                   BoxShadow(
-                    color: _kAccent.withOpacity(0.06),
+                    color: _kAccent.withValues(alpha: 0.06),
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),

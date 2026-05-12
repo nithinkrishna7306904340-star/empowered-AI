@@ -95,9 +95,9 @@ class _LeftCopy extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
           decoration: BoxDecoration(
-            color: green.withOpacity(0.1),
+            color: green.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(50),
-            border: Border.all(color: green.withOpacity(0.25)),
+            border: Border.all(color: green.withValues(alpha: 0.25)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -274,7 +274,7 @@ class _CtaButtonState extends State<_CtaButton> {
           borderRadius: BorderRadius.circular(50),
           boxShadow: [
             BoxShadow(
-              color: widget.green.withOpacity(_hovered ? 0.4 : 0.2),
+              color: widget.green.withValues(alpha: _hovered ? 0.4 : 0.2),
               blurRadius: 24,
               offset: const Offset(0, 6),
             ),
@@ -438,16 +438,16 @@ class _ModeCardState extends State<_ModeCard> {
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
         decoration: BoxDecoration(
           color: _hovered
-              ? widget.navyLight.withOpacity(0.8)
+              ? widget.navyLight.withValues(alpha: 0.8)
               : widget.navyLight,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: _hovered ? widget.green.withOpacity(0.5) : widget.navyBorder,
+            color: _hovered ? widget.green.withValues(alpha: 0.5) : widget.navyBorder,
           ),
           boxShadow: _hovered
               ? [
                   BoxShadow(
-                    color: widget.green.withOpacity(0.08),
+                    color: widget.green.withValues(alpha: 0.08),
                     blurRadius: 16,
                   ),
                 ]
@@ -514,7 +514,7 @@ class _LoopBanner extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: green.withOpacity(0.12),
+              color: green.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(Icons.swap_horiz_rounded, color: green, size: 18),

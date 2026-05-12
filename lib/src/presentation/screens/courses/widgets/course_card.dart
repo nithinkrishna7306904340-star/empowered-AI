@@ -161,7 +161,7 @@ class _CoursecardState extends State<Coursecard> {
           borderRadius: BorderRadius.circular(AppRadii.lg),
           border: Border.all(
             color: _hovered
-                ? AppColors.navy.withOpacity(0.15)
+                ? AppColors.navy.withValues(alpha: 0.15)
                 : AppColors.border,
             width: 1.5,
           ),
@@ -360,7 +360,7 @@ class _EnrolledBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
       decoration: BoxDecoration(
-        color: AppColors.green.withOpacity(0.1),
+        color: AppColors.green.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(AppRadii.sm),
       ),
       child: Row(

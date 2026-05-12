@@ -156,7 +156,7 @@ class _StartButtonState extends State<_StartButton> {
               borderRadius: BorderRadius.circular(AppRadii.md),
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.red.withOpacity(0.28),
+                  color: AppColors.red.withValues(alpha: 0.28),
                   blurRadius: 14,
                   offset: const Offset(0, 6),
                 ),

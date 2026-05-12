@@ -101,7 +101,7 @@ class ExamResultScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadii.xl),
         boxShadow: [
           BoxShadow(
-            color: AppColors.navy.withOpacity(0.25),
+            color: AppColors.navy.withValues(alpha: 0.25),
             blurRadius: 30,
             offset: const Offset(0, 12),
           ),
@@ -132,7 +132,7 @@ class ExamResultScreen extends StatelessWidget {
         Text(
           'FINAL RESULT',
           style: GoogleFonts.dmMono(
-            color: Colors.white.withOpacity(0.55),
+            color: Colors.white.withValues(alpha: 0.55),
             fontSize: 11,
             letterSpacing: 2,
             fontWeight: FontWeight.w500,
@@ -157,7 +157,7 @@ class ExamResultScreen extends StatelessWidget {
                 ' / ${result.total}',
                 style: GoogleFonts.outfit(
                   fontSize: isMobile ? 22 : 26,
-                  color: Colors.white.withOpacity(0.6),
+                  color: Colors.white.withValues(alpha: 0.6),
                 ),
               ),
             ),
@@ -167,7 +167,7 @@ class ExamResultScreen extends StatelessWidget {
         Text(
           'Keep pushing! You can improve 🚀',
           style: GoogleFonts.outfit(
-            color: Colors.white.withOpacity(0.85),
+            color: Colors.white.withValues(alpha: 0.85),
             fontSize: 14,
           ),
         ),
@@ -199,7 +199,7 @@ class ExamResultScreen extends StatelessWidget {
             child: CircularProgressIndicator(
               strokeWidth: 10,
               value: result.accuracy / 100,
-              backgroundColor: Colors.white.withOpacity(0.18),
+              backgroundColor: Colors.white.withValues(alpha: 0.18),
               valueColor: const AlwaysStoppedAnimation(Colors.white),
             ),
           ),
@@ -217,7 +217,7 @@ class ExamResultScreen extends StatelessWidget {
               Text(
                 'ACCURACY',
                 style: GoogleFonts.dmMono(
-                  color: Colors.white.withOpacity(0.6),
+                  color: Colors.white.withValues(alpha: 0.6),
                   fontSize: 10,
                   letterSpacing: 1.5,
                   fontWeight: FontWeight.w500,
@@ -235,9 +235,9 @@ class ExamResultScreen extends StatelessWidget {
       width: 140,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.08),
+        color: Colors.white.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(AppRadii.md),
-        border: Border.all(color: Colors.white.withOpacity(0.12), width: 1),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.12), width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -245,7 +245,7 @@ class ExamResultScreen extends StatelessWidget {
           Text(
             title.toUpperCase(),
             style: GoogleFonts.dmMono(
-              color: Colors.white.withOpacity(0.5),
+              color: Colors.white.withValues(alpha: 0.5),
               fontSize: 10,
               letterSpacing: 1.2,
               fontWeight: FontWeight.w500,
@@ -422,7 +422,7 @@ class ExamResultScreen extends StatelessWidget {
                 color: AppColors.iconBgRed,
                 borderRadius: BorderRadius.circular(AppRadii.md),
                 border: Border.all(
-                  color: AppColors.red.withOpacity(0.2),
+                  color: AppColors.red.withValues(alpha: 0.2),
                   width: 1,
                 ),
               ),

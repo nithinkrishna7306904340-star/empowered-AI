@@ -1,5 +1,9 @@
-import 'dart:developer';
-
+// Dashboard screen — V6 post-login layout.
+//
+// Header eyebrow + course dropdown, 3 stat cards (Score / Rank / Percentile),
+// a preparation-mode pill, and a 2-column responsive section for
+// Weak Areas + AI Insights. All state comes from HomeController.
+import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 import 'package:empowered_ai/src/presentation/controller/home/home_controller.dart';
 import 'package:empowered_ai/src/presentation/screens/dashboard/widgets/ai_insect.dart';
 import 'package:empowered_ai/src/presentation/screens/dashboard/widgets/empty_dashboard.dart';
@@ -20,12 +24,7 @@ class DashboardScreen extends StatelessWidget {
 
     return Obx(() {
       final selected = ctrl.selectedCourse.value;
-
-      /// Initial loading
-      if (selected == null) {
-        return NoCoursesWidget();
-      }
-
+      if (selected == null) return const NoCoursesWidget();
       final isEmpty = ctrl.recentScores.isEmpty;
 
       return Container(
@@ -38,108 +37,130 @@ class DashboardScreen extends StatelessWidget {
               children: [
                 const SizedBox(height: 40),
 
-                /// HEADER
+                // ── Header: eyebrow + course dropdown ──
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Text(
-                      'LAST TEST PERFORMANCE',
-                      style: GoogleFonts.inter(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 14,
-                        color: const Color(0xff111C2D),
+                    Flexible(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            'LAST TEST PERFORMANCE',
+                            style: GoogleFonts.dmMono(
+                              fontWeight: FontWeight.w500,
+                              fontSize: 11,
+                              letterSpacing: 2,
+                              color: AppColors.grayMuted,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            'Your snapshot',
+                            style: GoogleFonts.playfairDisplay(
+                              fontWeight: FontWeight.w900,
+                              fontSize: 24,
+                              color: AppColors.ink,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                     DropdownSelector(
                       value: selected.title,
-                      items: ctrl.enrolledCourses.map((e) => e.title).toList(),
+                      items: ctrl.enrolledCourses
+                          .map((e) => e.title)
+                          .toList(),
                       onChanged: (val) {
                         final course = ctrl.enrolledCourses.firstWhere(
                           (e) => e.title == val,
                         );
-
                         ctrl.changeCourse(course);
                       },
                     ),
                   ],
                 ),
+                const SizedBox(height: 20),
 
-                const SizedBox(height: 16),
-
-                /// CONTENT
                 if (ctrl.dashboardLoading.value)
                   const Center(
                     child: Padding(
                       padding: EdgeInsets.only(top: 40),
                       child: CircularProgressIndicator(
-                        color: Color(0xFF010029),
+                        color: AppColors.navyDark,
                       ),
                     ),
                   )
                 else if (isEmpty)
                   const EmptyDashboard()
                 else ...[
-                  /// STATS
+                  // ── 3 stat cards ──
                   Row(
                     children: [
                       Expanded(
                         child: StatCard(
+                          imagePath: '',
                           label: 'Score',
+                          accent: AppColors.navy,
                           value:
-                              "${ctrl.latestScore.value ?? 0}/${ctrl.totalQuestions.value ?? 0}",
-                          imagePath: 'assets/images/Container.png',
+                              '${ctrl.latestScore.value ?? 0}/${ctrl.totalQuestions.value ?? 0}',
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: 12),
                       Expanded(
                         child: StatCard(
+                          imagePath: '',
                           label: 'Rank',
-                          value: ctrl.rank.value?.toString() ?? "--",
-                          imagePath: 'assets/images/trophy.png',
+                          accent: AppColors.red,
+                          value: ctrl.rank.value?.toString() ?? '--',
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: 12),
                       Expanded(
                         child: StatCard(
+                          imagePath: '',
                           label: 'Percentile',
+                          accent: AppColors.green,
                           value: ctrl.percentile.value != null
-                              ? "${ctrl.percentile.value!.toStringAsFixed(1)}%"
-                              : "--",
-                          imagePath: 'assets/images/percentage.png',
+                              ? '${ctrl.percentile.value!.toStringAsFixed(1)}%'
+                              : '--',
                         ),
                       ),
                     ],
                   ),
+                  const SizedBox(height: 22),
 
-                  const SizedBox(height: 24),
-
-                  /// MODE BADGE
+                  // ── Preparation mode badge ──
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 6,
+                      horizontal: 14,
+                      vertical: 7,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEEF2FF),
-                      borderRadius: BorderRadius.circular(20),
+                      color: AppColors.iconBgNavy,
+                      borderRadius: BorderRadius.circular(AppRadii.pill),
+                      border: Border.all(
+                        color: AppColors.navy.withOpacity(0.18),
+                        width: 1,
+                      ),
                     ),
                     child: Text(
                       '🎓 ${selected.title} Preparation Mode',
-                      style: const TextStyle(
+                      style: GoogleFonts.outfit(
                         fontSize: 12,
-                        color: Color(0xFF3B5BDB),
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.navy,
                       ),
                     ),
                   ),
+                  const SizedBox(height: 36),
 
-                  const SizedBox(height: 40),
-
-                  /// RESPONSIVE BOTTOM SECTION
+                  // ── Responsive: Weak Areas + AI Insights ──
                   LayoutBuilder(
                     builder: (context, constraints) {
                       final hasWeakAreas = ctrl.dashboardweakAreas.isNotEmpty;
-
-                      /// enough space = horizontal
                       final horizontal = constraints.maxWidth > 900;
 
                       if (horizontal) {
@@ -152,30 +173,24 @@ class DashboardScreen extends StatelessWidget {
                                   weakAreas: ctrl.dashboardweakAreas,
                                 ),
                               ),
-
-                            if (hasWeakAreas) const SizedBox(width: 16),
-
+                            if (hasWeakAreas) const SizedBox(width: 18),
                             const Expanded(child: AIInsightsWidget()),
                           ],
                         );
                       }
-
-                      /// less space = vertical
                       return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           if (hasWeakAreas)
                             WeakAreasWidget(weakAreas: ctrl.dashboardweakAreas),
-
-                          if (hasWeakAreas) const SizedBox(height: 16),
-
+                          if (hasWeakAreas) const SizedBox(height: 18),
                           const AIInsightsWidget(),
                         ],
                       );
                     },
                   ),
                 ],
-
-                const SizedBox(height: 30),
+                const SizedBox(height: 40),
               ],
             ),
           ),

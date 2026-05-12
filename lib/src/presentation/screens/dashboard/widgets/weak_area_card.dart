@@ -1,3 +1,9 @@
+// Weak areas widget — V6 design.
+//
+// Section header (warning icon + Playfair title) above a white card that
+// lists weak-area bullets. Long lists collapse behind a "+N more topics"
+// toggle.
+import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -42,20 +48,18 @@ class _WeakAreasWidgetState extends State<WeakAreasWidget>
     }
   }
 
-  String formatText(String text) {
+  String _format(String text) {
     return text
-        .replaceAll("_", " ")
+        .replaceAll('_', ' ')
         .toLowerCase()
-        .split(" ")
-        .map((w) => w[0].toUpperCase() + w.substring(1))
-        .join(" ");
+        .split(' ')
+        .map((w) => w.isEmpty ? '' : (w[0].toUpperCase() + w.substring(1)))
+        .join(' ');
   }
 
   @override
   Widget build(BuildContext context) {
-    if (widget.weakAreas.isEmpty) {
-      return const SizedBox.shrink();
-    }
+    if (widget.weakAreas.isEmpty) return const SizedBox.shrink();
 
     final preview = widget.weakAreas.take(_previewCount).toList();
     final rest = widget.weakAreas.skip(_previewCount).toList();
@@ -66,18 +70,26 @@ class _WeakAreasWidgetState extends State<WeakAreasWidget>
       children: [
         Row(
           children: [
-            const Icon(
-              Icons.warning_amber_rounded,
-              color: Color(0xFFE8472A),
-              size: 20,
+            Container(
+              width: 32,
+              height: 32,
+              decoration: BoxDecoration(
+                color: AppColors.iconBgRed,
+                borderRadius: BorderRadius.circular(AppRadii.md),
+              ),
+              child: const Icon(
+                Icons.warning_amber_rounded,
+                color: AppColors.red,
+                size: 18,
+              ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: 10),
             Text(
               'Weak Areas',
-              style: GoogleFonts.poppins(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: const Color(0xFF1A2341),
+              style: GoogleFonts.playfairDisplay(
+                fontSize: 18,
+                fontWeight: FontWeight.w900,
+                color: AppColors.ink,
               ),
             ),
           ],
@@ -87,25 +99,19 @@ class _WeakAreasWidgetState extends State<WeakAreasWidget>
           width: double.infinity,
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFEEEEEE)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.04),
-                blurRadius: 8,
-                offset: const Offset(0, 2),
-              ),
-            ],
+            borderRadius: BorderRadius.circular(AppRadii.lg),
+            border: Border.all(color: AppColors.border, width: 1),
+            boxShadow: AppShadows.card,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                padding: const EdgeInsets.fromLTRB(18, 18, 18, 8),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: preview
-                      .map((area) => _BulletItem(text: formatText(area)))
+                      .map((area) => _BulletItem(text: _format(area)))
                       .toList(),
                 ),
               ),
@@ -113,11 +119,11 @@ class _WeakAreasWidgetState extends State<WeakAreasWidget>
                 SizeTransition(
                   sizeFactor: _animation,
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+                    padding: const EdgeInsets.fromLTRB(18, 0, 18, 0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: rest
-                          .map((area) => _BulletItem(text: formatText(area)))
+                          .map((area) => _BulletItem(text: _format(area)))
                           .toList(),
                     ),
                   ),
@@ -125,16 +131,18 @@ class _WeakAreasWidgetState extends State<WeakAreasWidget>
                 InkWell(
                   onTap: _toggle,
                   borderRadius: const BorderRadius.vertical(
-                    bottom: Radius.circular(16),
+                    bottom: Radius.circular(AppRadii.lg),
                   ),
                   child: Container(
                     width: double.infinity,
                     padding: const EdgeInsets.symmetric(
                       vertical: 12,
-                      horizontal: 16,
+                      horizontal: 18,
                     ),
                     decoration: const BoxDecoration(
-                      border: Border(top: BorderSide(color: Color(0xFFF0F0F0))),
+                      border: Border(
+                        top: BorderSide(color: AppColors.border, width: 1),
+                      ),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -146,10 +154,10 @@ class _WeakAreasWidgetState extends State<WeakAreasWidget>
                                 ? 'Show less'
                                 : '+ ${rest.length} more topics',
                             key: ValueKey(_expanded),
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.outfit(
                               fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: const Color(0xFFE8472A),
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.red,
                             ),
                           ),
                         ),
@@ -161,7 +169,7 @@ class _WeakAreasWidgetState extends State<WeakAreasWidget>
                           child: const Icon(
                             Icons.keyboard_arrow_down,
                             size: 16,
-                            color: Color(0xFFE8472A),
+                            color: AppColors.red,
                           ),
                         ),
                       ],
@@ -169,7 +177,7 @@ class _WeakAreasWidgetState extends State<WeakAreasWidget>
                   ),
                 ),
               ] else
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
             ],
           ),
         ),
@@ -180,13 +188,12 @@ class _WeakAreasWidgetState extends State<WeakAreasWidget>
 
 class _BulletItem extends StatelessWidget {
   final String text;
-
   const _BulletItem({required this.text});
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 5),
+      padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -194,17 +201,19 @@ class _BulletItem extends StatelessWidget {
             width: 6,
             height: 6,
             decoration: const BoxDecoration(
-              color: Color(0xFFE8472A),
+              color: AppColors.red,
               shape: BoxShape.circle,
             ),
           ),
           const SizedBox(width: 10),
-          Text(
-            text,
-            style: GoogleFonts.poppins(
-              fontSize: 13,
-              fontWeight: FontWeight.w500,
-              color: const Color(0xFF1A2341),
+          Expanded(
+            child: Text(
+              text,
+              style: GoogleFonts.outfit(
+                fontSize: 13.5,
+                fontWeight: FontWeight.w500,
+                color: AppColors.navy,
+              ),
             ),
           ),
         ],

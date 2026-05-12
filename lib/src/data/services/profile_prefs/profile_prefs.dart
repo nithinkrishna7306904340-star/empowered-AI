@@ -25,20 +25,25 @@ class ProfilePrefs {
   /// Default avatar shown when the user hasn't picked one yet.
   static const defaultAvatar = '🧑‍🎓';
 
-  /// All emoji options shown in the avatar picker grid.
+  /// Human-only avatar options. Three career flavours (graduate, medic,
+  /// scientist) plus a generic person, each available in
+  /// neutral / man / woman to cover the user base.
   static const avatars = <String>[
     '🧑‍🎓', '👨‍🎓', '👩‍🎓',
     '🧑‍⚕️', '👨‍⚕️', '👩‍⚕️',
     '🧑‍🔬', '👨‍🔬', '👩‍🔬',
-    '🦊', '🐯', '🦁',
-    '🐱', '🐼', '🐨',
-    '🚀', '🌟', '🔥',
+    '🧑', '👨', '👩',
   ];
 
   static Future<String> getAvatar() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      return prefs.getString(_avatarKey) ?? defaultAvatar;
+      final saved = prefs.getString(_avatarKey);
+      if (saved == null) return defaultAvatar;
+      // Migration guard: earlier builds offered animal/icon emoji which
+      // were dropped to make the picker human-only. If a user's saved
+      // pick isn't in the current list, fall back to the default emoji.
+      return avatars.contains(saved) ? saved : defaultAvatar;
     } catch (e) {
       log('ProfilePrefs.getAvatar: $e');
       return defaultAvatar;

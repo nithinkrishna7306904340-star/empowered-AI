@@ -1,6 +1,21 @@
+// Courses screen — V6 layout.
+//
+// Renders the "Course Catalog" section exactly like the V6 design:
+//   • header (banner.dart)
+//   • horizontally scrolling filter pills (uses ctrl.filters / ctrl.changeFilter)
+//   • flagship row (2-col on desktop/tablet, stacked on mobile) for
+//     `course.isFlagship == true`
+//   • regular course grid (3-col desktop / 2-col tablet / 1-col mobile)
+//     for the remaining courses
+//
+// Backend wiring is untouched: HomeController owns filteredCourses/filters,
+// CourseDetailScreen handles enrollment & payment.
+import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
+import 'package:empowered_ai/src/data/models/course_model.dart';
 import 'package:empowered_ai/src/presentation/controller/home/home_controller.dart';
 import 'package:empowered_ai/src/presentation/screens/course_view/course_view.dart';
 import 'package:empowered_ai/src/presentation/screens/courses/widgets/banner.dart';
+import 'package:empowered_ai/src/presentation/screens/courses/widgets/course_card.dart';
 import 'package:empowered_ai/src/presentation/screens/courses/widgets/flagship.dart';
 
 import 'package:flutter/material.dart';
@@ -13,7 +28,6 @@ class Courses extends StatelessWidget {
   final HomeController ctrl = Get.find<HomeController>();
 
   static bool _isMobile(double w) => w < 600;
-
   static bool _isTablet(double w) => w >= 600 && w < 1024;
 
   static double _horizontalPadding(double w) {
@@ -22,20 +36,25 @@ class Courses extends StatelessWidget {
     return 24;
   }
 
-  static double _gap(double w) => _isMobile(w) ? 12 : 16;
+  static double _gap(double w) => _isMobile(w) ? 14 : 18;
 
-  static int _columns(double w) {
+  // V6 regular course grid: 3 cols desktop, 2 cols tablet, 1 col mobile.
+  static int _regularCols(double w) {
     if (_isMobile(w)) return 1;
-    return 2;
+    if (_isTablet(w)) return 2;
+    return 3;
   }
 
-  static double _cardHeight(double w) {
-    if (_isMobile(w)) return 320;
-    if (_isTablet(w)) return 305;
-    return 295;
-  }
+  // V6 flagship row: 2 cols when there's horizontal room, otherwise stack.
+  static int _flagshipCols(double w) => w < 900 ? 1 : 2;
 
-  void _openDetail(course) {
+  // Approximate card heights so the grid hugs content; values mirror what
+  // V6 renders given the same content density. Mobile uses a ListView and
+  // does not consult these (cards auto-size to content there).
+  static double _flagshipHeight(double w) => 320;
+  static double _regularHeight(double w) => 280;
+
+  void _openDetail(CourseModel course) {
     Get.to(() => CourseDetailScreen(courseId: course.id));
   }
 
@@ -44,124 +63,120 @@ class Courses extends StatelessWidget {
     return Obx(() {
       if (ctrl.courseLoading.value) {
         return const Center(
-          child: CircularProgressIndicator(color: Color(0xFF010029)),
+          child: CircularProgressIndicator(color: AppColors.navyDark),
         );
       }
 
       final courses = ctrl.filteredCourses;
+      final flagships = courses.where((c) => c.isFlagship).toList();
+      final regulars = courses.where((c) => !c.isFlagship).toList();
 
       return LayoutBuilder(
         builder: (context, constraints) {
           final width = constraints.maxWidth;
           final isMobile = _isMobile(width);
           final gap = _gap(width);
-          final horizontalPadding = _horizontalPadding(width);
+          final hPad = _horizontalPadding(width);
 
           return SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                CourseHeader(),
+                const CourseHeader(),
+                SizedBox(height: isMobile ? 4 : 8),
+                _FilterBar(ctrl: ctrl, hPad: hPad),
+                SizedBox(height: isMobile ? 18 : 28),
 
-                SizedBox(height: isMobile ? 16 : 24),
-
-                Obx(
-                  () => SizedBox(
-                    height: 42,
-                    child: ListView.separated(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: horizontalPadding,
-                      ),
-                      scrollDirection: Axis.horizontal,
-                      itemCount: ctrl.filters.length,
-                      separatorBuilder: (_, __) => const SizedBox(width: 10),
-                      itemBuilder: (_, index) {
-                        final filter = ctrl.filters[index];
-
-                        final isSelected = ctrl.selectedFilter.value == filter;
-
-                        return GestureDetector(
-                          onTap: () => ctrl.changeFilter(filter),
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 180),
-                            padding: EdgeInsets.only(
-                              left: 12,
-                              right: 12,
-                              top: 5,
-                              bottom: 5,
-                            ),
-                            decoration: BoxDecoration(
-                              color: isSelected
-                                  ? const Color(0xFF010029)
-                                  : Colors.white,
-                              borderRadius: BorderRadius.circular(30),
-                              border: Border.all(
-                                color: isSelected
-                                    ? const Color(0xFF010029)
-                                    : Colors.grey.shade300,
-                              ),
-                            ),
-                            child: Center(
-                              child: Text(
-                                filter,
-                                style: GoogleFonts.roboto(
-                                  color: isSelected
-                                      ? Colors.white
-                                      : Color(0xff1B1B1B),
-                                  fontWeight: FontWeight.bold,
+                // ── Flagship row ──
+                if (flagships.isNotEmpty)
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: hPad),
+                    child: _flagshipCols(width) == 1
+                        ? Column(
+                            children: [
+                              for (var i = 0; i < flagships.length; i++) ...[
+                                if (i > 0) SizedBox(height: gap),
+                                FlagshipCard(
+                                  course: flagships[i],
+                                  onEnroll: () => _openDetail(flagships[i]),
                                 ),
-                              ),
-                            ),
+                              ],
+                            ],
+                          )
+                        : GridView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            padding: EdgeInsets.zero,
+                            itemCount: flagships.length,
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: _flagshipCols(width),
+                                  crossAxisSpacing: gap,
+                                  mainAxisSpacing: gap,
+                                  mainAxisExtent: _flagshipHeight(width),
+                                ),
+                            itemBuilder: (_, i) {
+                              final c = flagships[i];
+                              return FlagshipCard(
+                                course: c,
+                                onEnroll: () => _openDetail(c),
+                              );
+                            },
                           ),
-                        );
-                      },
-                    ),
                   ),
-                ),
 
-                SizedBox(height: isMobile ? 16 : 24),
+                if (flagships.isNotEmpty && regulars.isNotEmpty)
+                  SizedBox(height: isMobile ? 18 : 24),
 
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
+                // ── Regular course grid ──
+                if (regulars.isNotEmpty)
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: hPad),
+                    child: isMobile
+                        ? ListView.separated(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount: regulars.length,
+                            padding: EdgeInsets.zero,
+                            separatorBuilder: (_, __) => SizedBox(height: gap),
+                            itemBuilder: (_, i) {
+                              final c = regulars[i];
+                              return Coursecard(
+                                course: c,
+                                onEnroll: () => _openDetail(c),
+                              );
+                            },
+                          )
+                        : GridView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            padding: EdgeInsets.zero,
+                            itemCount: regulars.length,
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: _regularCols(width),
+                                  crossAxisSpacing: gap,
+                                  mainAxisSpacing: gap,
+                                  mainAxisExtent: _regularHeight(width),
+                                ),
+                            itemBuilder: (_, i) {
+                              final c = regulars[i];
+                              return Coursecard(
+                                course: c,
+                                onEnroll: () => _openDetail(c),
+                              );
+                            },
+                          ),
+                  ),
 
-                  child: isMobile
-                      ? ListView.separated(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount: courses.length,
-                          padding: EdgeInsets.zero,
-                          separatorBuilder: (_, __) => SizedBox(height: gap),
-                          itemBuilder: (_, index) {
-                            final course = courses[index];
-
-                            return FlagshipCard(
-                              course: course,
-                              onEnroll: () => _openDetail(course),
-                            );
-                          },
-                        )
-                      : GridView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          padding: EdgeInsets.zero,
-                          itemCount: courses.length,
-                          gridDelegate:
-                              SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: _columns(width),
-                                crossAxisSpacing: gap,
-                                mainAxisSpacing: gap,
-                                mainAxisExtent: _cardHeight(width),
-                              ),
-                          itemBuilder: (_, index) {
-                            final course = courses[index];
-
-                            return FlagshipCard(
-                              course: course,
-                              onEnroll: () => _openDetail(course),
-                            );
-                          },
-                        ),
-                ),
+                if (flagships.isEmpty && regulars.isEmpty)
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: hPad,
+                      vertical: 48,
+                    ),
+                    child: const _EmptyState(),
+                  ),
 
                 SizedBox(height: isMobile ? 24 : 40),
               ],
@@ -170,5 +185,100 @@ class Courses extends StatelessWidget {
         },
       );
     });
+  }
+}
+
+// ── Horizontally scrolling filter pills ──
+class _FilterBar extends StatelessWidget {
+  final HomeController ctrl;
+  final double hPad;
+  const _FilterBar({required this.ctrl, required this.hPad});
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(
+      () => SizedBox(
+        height: 42,
+        child: ListView.separated(
+          padding: EdgeInsets.symmetric(horizontal: hPad),
+          scrollDirection: Axis.horizontal,
+          itemCount: ctrl.filters.length,
+          separatorBuilder: (_, __) => const SizedBox(width: 8),
+          itemBuilder: (_, index) {
+            final filter = ctrl.filters[index];
+            final isSelected = ctrl.selectedFilter.value == filter;
+            return GestureDetector(
+              onTap: () => ctrl.changeFilter(filter),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 180),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: isSelected ? AppColors.navyDark : Colors.white,
+                  borderRadius: BorderRadius.circular(AppRadii.pill),
+                  border: Border.all(
+                    color: isSelected
+                        ? AppColors.navyDark
+                        : AppColors.borderStrong,
+                  ),
+                ),
+                child: Center(
+                  child: Text(
+                    filter,
+                    style: GoogleFonts.outfit(
+                      color: isSelected ? Colors.white : AppColors.navy,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 12.5,
+                    ),
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _EmptyState extends StatelessWidget {
+  const _EmptyState();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(40),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceMuted,
+        border: Border.all(color: AppColors.border, style: BorderStyle.solid),
+        borderRadius: BorderRadius.circular(AppRadii.lg),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.search_rounded, size: 36, color: AppColors.grayMuted),
+          const SizedBox(height: 14),
+          Text(
+            'No courses match this filter',
+            style: GoogleFonts.outfit(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              color: AppColors.ink,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Try a different category.',
+            style: GoogleFonts.outfit(
+              fontSize: 13,
+              color: AppColors.gray,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

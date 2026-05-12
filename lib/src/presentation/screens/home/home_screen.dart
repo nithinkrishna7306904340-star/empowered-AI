@@ -1,3 +1,4 @@
+import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 import 'package:empowered_ai/src/presentation/controller/home/home_controller.dart';
 import 'package:empowered_ai/src/presentation/screens/courses/courses.dart';
 import 'package:empowered_ai/src/presentation/screens/dashboard/dashboard.dart';
@@ -7,6 +8,7 @@ import 'package:empowered_ai/src/presentation/screens/home/widgets/topappbar.dar
 import 'package:empowered_ai/src/presentation/screens/profile/profile.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -27,7 +29,7 @@ class HomeScreen extends StatelessWidget {
           : PreferredSize(
               preferredSize: const Size.fromHeight(60),
               child: AppBar(
-                backgroundColor: const Color(0xFF010029),
+                backgroundColor: AppColors.navyDark,
                 elevation: 0,
 
                 leading: Builder(
@@ -43,40 +45,43 @@ class HomeScreen extends StatelessWidget {
 
                   return Row(
                     children: [
-                      // Logo
                       Container(
                         width: 32,
                         height: 32,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE8303A),
-                          borderRadius: BorderRadius.circular(8),
+                          color: AppColors.red,
+                          borderRadius: BorderRadius.circular(AppRadii.md),
                         ),
-                        child: const Icon(
-                          Icons.add,
-                          color: Colors.white,
-                          size: 18,
+                        alignment: Alignment.center,
+                        child: Text(
+                          'E',
+                          style: GoogleFonts.playfairDisplay(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.white,
+                            height: 1,
+                          ),
                         ),
                       ),
-
                       const SizedBox(width: 10),
-
-                      // Texts
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "EmpowerED",
-                            style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
+                            'EmpowerED',
+                            style: GoogleFonts.playfairDisplay(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w900,
                               color: Colors.white,
                             ),
                           ),
                           Text(
                             title,
-                            style: const TextStyle(
+                            style: GoogleFonts.dmMono(
                               fontSize: 10,
-                              color: Color(0xFF8B9CC4),
+                              letterSpacing: 1.2,
+                              fontWeight: FontWeight.w500,
+                              color: const Color(0xFF8B9CC4),
                             ),
                           ),
                         ],

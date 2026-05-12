@@ -18,7 +18,7 @@ class Url {
   static String forgotpasswordreq = 'auth/forgot-password';
   static String resetpasswordreq = 'auth/reset-password';
 
-  static String refresh = "user/refresh";
+  static String refresh = "auth/refresh";
 
   static String questions(String courseId) {
     return 'courses/$courseId/test/start';

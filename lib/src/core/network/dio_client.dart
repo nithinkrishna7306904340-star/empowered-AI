@@ -65,14 +65,21 @@ class DioClient {
 
       final response = await dio.post(
         "${Url.baseUrl}/${Url.refresh}",
-        data: {"refresh": refreshToken},
+        data: {"refresh_token": refreshToken},
       );
 
       if (response.statusCode == 200) {
-        final newAccess = response.data["access"] ?? "";
+        final newAccess =
+            (response.data["access_token"] ?? response.data["access"] ?? "")
+                .toString();
+        final newRefresh =
+            (response.data["refresh_token"] ?? "").toString();
 
         if (newAccess.isNotEmpty) {
-          await StorageService.saveTokens(accessToken: newAccess);
+          await StorageService.saveTokens(
+            accessToken: newAccess,
+            refreshToken: newRefresh.isNotEmpty ? newRefresh : null,
+          );
           log("✔ Token Refresh Success");
           return true;
         }

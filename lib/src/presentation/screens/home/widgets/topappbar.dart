@@ -1,6 +1,7 @@
 import 'package:empowered_ai/src/presentation/controller/home/home_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 const _kNavBg = Color(0xFF010029);
 const _kNavBgHover = Color(0xFF243156);
@@ -121,35 +122,42 @@ class _SidebarHeader extends StatelessWidget {
                     height: 32,
                     decoration: BoxDecoration(
                       color: _kAccent,
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Icon(Icons.add, color: Colors.white, size: 20),
+                    alignment: Alignment.center,
+                    child: Text(
+                      'E',
+                      style: GoogleFonts.playfairDisplay(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w900,
+                        color: Colors.white,
+                        height: 1,
+                      ),
+                    ),
                   ),
                   const SizedBox(width: 10),
-                  // Expanded absorbs remaining space — never overflows
                   Expanded(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: const [
+                      children: [
                         Text(
-                          "EmpowerED",
+                          'EmpowerED',
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
+                          style: GoogleFonts.playfairDisplay(
                             color: _kTextPrimary,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.2,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w900,
                           ),
                         ),
                         Text(
-                          "RED CROSS ACADEMY",
+                          'RED CROSS ACADEMY',
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
+                          style: GoogleFonts.dmMono(
                             color: _kTextMuted,
                             fontSize: 9,
                             fontWeight: FontWeight.w500,
-                            letterSpacing: 1.2,
+                            letterSpacing: 1.4,
                           ),
                         ),
                       ],

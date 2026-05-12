@@ -1,10 +1,10 @@
+// Start Exam card — V6 design.
+//
+// Course title + description on the left, red "Start" button on the
+// right, gray pill chips listing the course meta below.
+import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-
-const _kAccent = Color(0xFFE8303A);
-const _kTextPrimary = Color(0xFF1B2A4A);
-const _kTextMuted = Color(0xFF6B7280);
-const _kBorder = Color(0xFFE5E7EB);
 
 class StartExamCard extends StatelessWidget {
   const StartExamCard({
@@ -27,30 +27,17 @@ class StartExamCard extends StatelessWidget {
     final isMobile = MediaQuery.of(context).size.width < 600;
 
     return Container(
-      padding: const EdgeInsets.all(22),
-      constraints: const BoxConstraints(maxWidth: 500),
+      padding: const EdgeInsets.all(24),
+      constraints: const BoxConstraints(maxWidth: 540),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: _kBorder),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 30,
-            spreadRadius: -6,
-            offset: const Offset(0, 12),
-          ),
-          BoxShadow(
-            color: Colors.black.withOpacity(0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(AppRadii.lg),
+        border: Border.all(color: AppColors.border, width: 1),
+        boxShadow: AppShadows.card,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          /// 🔥 TOP ROW
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -58,94 +45,144 @@ class StartExamCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    /// TITLE
                     Text(
                       title,
-                      style: GoogleFonts.inter(
-                        fontSize: isMobile ? 18 : 20,
-                        fontWeight: FontWeight.w700,
-                        color: _kTextPrimary,
-                        letterSpacing: -0.2,
+                      style: GoogleFonts.playfairDisplay(
+                        fontSize: isMobile ? 20 : 22,
+                        fontWeight: FontWeight.w900,
+                        color: AppColors.ink,
+                        height: 1.15,
                       ),
                     ),
-
-                    const SizedBox(height: 6),
-
-                    /// SUBTITLE
+                    const SizedBox(height: 8),
                     Text(
                       subtitle,
-                      maxLines: 2,
+                      maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.outfit(
                         fontSize: 13.5,
                         height: 1.6,
-                        color: _kTextMuted,
-                        fontWeight: FontWeight.w500,
+                        color: AppColors.gray,
+                        fontWeight: FontWeight.w400,
                       ),
                     ),
                   ],
                 ),
               ),
-
-              const SizedBox(width: 12),
-
-              /// CTA BUTTON
-              SizedBox(
-                height: 44,
-                child: ElevatedButton(
-                  onPressed: onStart,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: _kAccent,
-                    padding: const EdgeInsets.symmetric(horizontal: 18),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    elevation: 0,
-                  ),
-                  child: Text(
-                    "Start",
-                    style: GoogleFonts.inter(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 13.5,
-                      color: Colors.white,
-                      letterSpacing: 0.2,
-                    ),
-                  ),
-                ),
-              ),
+              const SizedBox(width: 14),
+              _StartButton(onTap: onStart),
             ],
           ),
-
-          const SizedBox(height: 16),
-
-          /// META CHIPS
-          Wrap(
-            spacing: 8,
-            runSpacing: 6,
-            children: meta
-                .map(
-                  (e) => Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      color: const Color(0xFFF3F4F6),
-                    ),
-                    child: Text(
-                      e,
-                      style: GoogleFonts.inter(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                        color: _kTextMuted,
+          if (meta.isNotEmpty) ...[
+            const SizedBox(height: 18),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: meta
+                  .map(
+                    (e) => Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 11,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(AppRadii.pill),
+                        color: AppColors.surfaceMuted,
+                        border: Border.all(color: AppColors.border, width: 1),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.check_rounded,
+                            size: 12,
+                            color: AppColors.gray,
+                          ),
+                          const SizedBox(width: 5),
+                          Text(
+                            e,
+                            style: GoogleFonts.outfit(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.gray,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ),
-                )
-                .toList(),
-          ),
+                  )
+                  .toList(),
+            ),
+          ],
         ],
+      ),
+    );
+  }
+}
+
+class _StartButton extends StatefulWidget {
+  final VoidCallback onTap;
+  const _StartButton({required this.onTap});
+
+  @override
+  State<_StartButton> createState() => _StartButtonState();
+}
+
+class _StartButtonState extends State<_StartButton> {
+  bool _hover = false;
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hover = true),
+      onExit: (_) => setState(() => _hover = false),
+      child: GestureDetector(
+        onTapDown: (_) => setState(() => _pressed = true),
+        onTapUp: (_) {
+          setState(() => _pressed = false);
+          widget.onTap();
+        },
+        onTapCancel: () => setState(() => _pressed = false),
+        child: AnimatedScale(
+          scale: _pressed ? 0.96 : 1.0,
+          duration: const Duration(milliseconds: 100),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 150),
+            height: 44,
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            decoration: BoxDecoration(
+              color: _hover ? AppColors.redDark : AppColors.red,
+              borderRadius: BorderRadius.circular(AppRadii.md),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.red.withOpacity(0.28),
+                  blurRadius: 14,
+                  offset: const Offset(0, 6),
+                ),
+              ],
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Start',
+                  style: GoogleFonts.outfit(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(width: 6),
+                const Icon(
+                  Icons.arrow_forward_rounded,
+                  size: 16,
+                  color: Colors.white,
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -1,7 +1,12 @@
-import 'package:empowered_ai/src/core/config/theme/colors.dart';
+// Exam header card — V6 design.
+//
+// Title + question count, green "Test in progress" pill, and a row of
+// meta tiles (EXAM, SUBJECT, QUESTIONS, TIME).
+import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 import 'package:empowered_ai/src/presentation/controller/exam/exam_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class HeaderCard extends StatelessWidget {
   const HeaderCard({super.key, required this.ctrl});
@@ -13,16 +18,10 @@ class HeaderCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
-        color: AppColor.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColor.border),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(.04),
-            blurRadius: 18,
-            offset: const Offset(0, 3),
-          ),
-        ],
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(AppRadii.lg),
+        border: Border.all(color: AppColors.border, width: 1),
+        boxShadow: AppShadows.card,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -33,44 +32,60 @@ class HeaderCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      "NEET ${ctrl.exm.value.toUpperCase()} Test",
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w800,
-                        color: AppColor.ink,
+                    Obx(
+                      () => Text(
+                        'NEET ${ctrl.exm.value.toUpperCase()} Test',
+                        style: GoogleFonts.playfairDisplay(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w900,
+                          color: AppColors.ink,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 4),
                     Obx(
                       () => Text(
-                        "${ctrl.questions.length} Questions",
-                        style: const TextStyle(color: AppColor.inkMid),
+                        '${ctrl.questions.length} Questions',
+                        style: GoogleFonts.outfit(
+                          color: AppColors.gray,
+                          fontSize: 13,
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
-
-              /// Status
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 6,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColor.greenBg,
-                  borderRadius: BorderRadius.circular(100),
+                  color: AppColors.green.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(AppRadii.pill),
+                  border: Border.all(
+                    color: AppColors.green.withOpacity(0.3),
+                    width: 1,
+                  ),
                 ),
                 child: Row(
-                  children: const [
-                    CircleAvatar(radius: 4, backgroundColor: AppColor.greenDot),
-                    SizedBox(width: 6),
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 7,
+                      height: 7,
+                      decoration: const BoxDecoration(
+                        color: AppColors.green,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 7),
                     Text(
-                      "Test in progress",
-                      style: TextStyle(
-                        color: AppColor.green,
-                        fontWeight: FontWeight.w600,
+                      'Test in progress',
+                      style: GoogleFonts.outfit(
+                        color: AppColors.green,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 12,
                       ),
                     ),
                   ],
@@ -78,20 +93,15 @@ class HeaderCard extends StatelessWidget {
               ),
             ],
           ),
-
           const SizedBox(height: 18),
-
-          const Divider(),
-
+          Container(height: 1, color: AppColors.border),
           const SizedBox(height: 18),
-
-          /// Meta Row
           Row(
             children: [
-              _Meta("EXAM", "${ctrl.exm}"),
-              _Meta("SUBJECT", "PCB"),
-              Obx(() => _Meta("QUESTIONS", "${ctrl.questions.length}")),
-              _Meta("TIME", "60 min"),
+              _Meta('EXAM', ctrl.exm.value),
+              const _Meta('SUBJECT', 'PCB'),
+              Obx(() => _Meta('QUESTIONS', '${ctrl.questions.length}')),
+              const _Meta('TIME', '60 min'),
             ],
           ),
         ],
@@ -113,27 +123,29 @@ class _Meta extends StatelessWidget {
         margin: const EdgeInsets.only(right: 10),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: AppColor.bg,
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: AppColor.border),
+          color: AppColors.surfaceMuted,
+          borderRadius: BorderRadius.circular(AppRadii.md),
+          border: Border.all(color: AppColors.border, width: 1),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               label,
-              style: const TextStyle(
+              style: GoogleFonts.dmMono(
                 fontSize: 10,
-                color: AppColor.inkLight,
-                fontWeight: FontWeight.w600,
+                color: AppColors.grayMuted,
+                fontWeight: FontWeight.w500,
+                letterSpacing: 1.2,
               ),
             ),
             const SizedBox(height: 4),
             Text(
               value,
-              style: const TextStyle(
+              style: GoogleFonts.outfit(
                 fontWeight: FontWeight.w700,
-                color: AppColor.ink,
+                color: AppColors.ink,
+                fontSize: 14,
               ),
             ),
           ],

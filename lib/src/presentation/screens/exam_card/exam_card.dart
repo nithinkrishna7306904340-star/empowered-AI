@@ -1,3 +1,8 @@
+// ExamCard tab — V6 design.
+//
+// Right-aligned course dropdown + a centered StartExamCard sourced from
+// the currently selected enrolled course.
+import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 import 'package:empowered_ai/src/presentation/controller/home/home_controller.dart';
 import 'package:empowered_ai/src/presentation/screens/exam_card/widgets/start_exam_card.dart';
 import 'package:empowered_ai/src/presentation/widgets/dropdown_selector.dart';
@@ -16,29 +21,20 @@ class ExamCard extends StatelessWidget {
     return Container(
       color: Colors.white,
       child: Padding(
-        padding: const EdgeInsets.only(left: 16, right: 24, top: 16),
+        padding: const EdgeInsets.fromLTRB(16, 16, 24, 16),
         child: Obx(() {
-          /// 🔄 Loading
           if (ctrl.isLoading.value) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(
+              child: CircularProgressIndicator(color: AppColors.navyDark),
+            );
           }
-
-          /// ❌ No courses
-          if (ctrl.enrolledCourses.isEmpty) {
-            return NoCoursesWidget();
-          }
-
+          if (ctrl.enrolledCourses.isEmpty) return const NoCoursesWidget();
           final selected = ctrl.selectedCourse.value;
-
-          /// ⚠️ Safety (should not happen, but safe)
-          if (selected == null) {
-            return NoCoursesWidget();
-          }
+          if (selected == null) return const NoCoursesWidget();
 
           return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              /// 🔽 Dropdown
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
@@ -56,20 +52,20 @@ class ExamCard extends StatelessWidget {
                   ),
                 ],
               ),
-
               const SizedBox(height: 40),
-
-              StartExamCard(
-                title: selected.title,
-                subtitle: selected.description,
-                meta: selected.keypoints,
-                description: selected.description,
-                points: selected.keypoints,
-                onStart: () {
-                  if (EasyLoading.isShow != true) {
-                    ctrl.getqstns(courseId: selected.courseId);
-                  }
-                },
+              Center(
+                child: StartExamCard(
+                  title: selected.title,
+                  subtitle: selected.description,
+                  meta: selected.keypoints,
+                  description: selected.description,
+                  points: selected.keypoints,
+                  onStart: () {
+                    if (EasyLoading.isShow != true) {
+                      ctrl.getqstns(courseId: selected.courseId);
+                    }
+                  },
+                ),
               ),
             ],
           );

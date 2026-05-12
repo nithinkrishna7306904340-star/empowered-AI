@@ -29,9 +29,6 @@ class LandingPageController extends GetxController {
       accessToken.value = await StorageService.getAccessToken();
       refreshToken.value = await StorageService.getRefreshToken();
 
-      log("ACCESS TOKEN : ${accessToken.value}");
-      log("REFRESH TOKEN : ${refreshToken.value}");
-
       await Future.delayed(const Duration(milliseconds: 300));
 
       if (accessToken.value != null &&

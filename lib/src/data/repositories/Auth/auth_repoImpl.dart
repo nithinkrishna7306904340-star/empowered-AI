@@ -139,7 +139,7 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
-  Future<Either<Failure, Map<String, dynamic>>> resetpaswordOnforgot({
+  Future<Either<Failure, Map<String, dynamic>>> verifynewpassword({
     required String email,
     required String otp,
     required String password,

@@ -8,6 +8,7 @@ import 'package:empowered_ai/src/presentation/controller/home/home_controller.da
 import 'package:empowered_ai/src/presentation/screens/dashboard/widgets/ai_insect.dart';
 import 'package:empowered_ai/src/presentation/screens/dashboard/widgets/empty_dashboard.dart';
 import 'package:empowered_ai/src/presentation/screens/dashboard/widgets/stat_card.dart';
+import 'package:empowered_ai/src/presentation/screens/dashboard/widgets/topic_details_card.dart';
 import 'package:empowered_ai/src/presentation/screens/dashboard/widgets/weak_area_card.dart';
 import 'package:empowered_ai/src/presentation/widgets/dropdown_selector.dart';
 import 'package:empowered_ai/src/presentation/widgets/nocourse.dart';
@@ -91,6 +92,12 @@ class DashboardScreen extends StatelessWidget {
                       child: CircularProgressIndicator(
                         color: AppColors.navyDark,
                       ),
+                    ),
+                  )
+                else if (ctrl.errorindashBoardfetch.value)
+                  _DashFetchError(
+                    onRetry: () => ctrl.fetchdashBoard(
+                      courseId: selected.courseId,
                     ),
                   )
                 else if (isEmpty)
@@ -189,6 +196,12 @@ class DashboardScreen extends StatelessWidget {
                     _RecentScoresChart(scores: ctrl.recentScores.toList()),
                     const SizedBox(height: 14),
                   ],
+                  if (ctrl.topicDetails.isNotEmpty) ...[
+                    TopicDetailsCard(
+                      topics: ctrl.topicDetails.toList(),
+                    ),
+                    const SizedBox(height: 14),
+                  ],
                   const SizedBox(height: 8),
 
                   // ── Preparation mode badge ──
@@ -262,6 +275,95 @@ class DashboardScreen extends StatelessWidget {
         ),
       );
     });
+  }
+}
+
+/// Dashboard fetch error — surfaced when /analytics/dashboard fails.
+/// HomeController.errorindashBoardfetch was previously set on failure
+/// but had no UI; users got a perpetual loading spinner instead.
+class _DashFetchError extends StatelessWidget {
+  final VoidCallback onRetry;
+  const _DashFetchError({required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 36),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 380),
+          child: Container(
+            padding: const EdgeInsets.all(24),
+            decoration: BoxDecoration(
+              color: AppColors.surfaceMuted,
+              border: Border.all(color: AppColors.border, width: 1),
+              borderRadius: BorderRadius.circular(AppRadii.lg),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: AppColors.iconBgRed,
+                    borderRadius: BorderRadius.circular(AppRadii.md),
+                  ),
+                  child: const Icon(
+                    Icons.cloud_off_rounded,
+                    size: 24,
+                    color: AppColors.red,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  'Couldn\'t load your dashboard',
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.playfairDisplay(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w900,
+                    color: AppColors.ink,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Check your connection and try again.',
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.outfit(
+                    fontSize: 12.5,
+                    color: AppColors.gray,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                ElevatedButton.icon(
+                  onPressed: onRetry,
+                  icon: const Icon(Icons.refresh_rounded, size: 15),
+                  label: Text(
+                    'Retry',
+                    style: GoogleFonts.outfit(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.red,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 10,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(AppRadii.md),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 

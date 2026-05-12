@@ -192,8 +192,11 @@ class HomeController extends GetxController {
             List<String>.from(R['weak_areas'] ?? []),
           );
 
+          // Repo returns the data under 'topic_details' (snake_case match
+          // with backend); the previous 'topics' key never resolved, so
+          // topicDetails was silently empty for every dashboard fetch.
           topicDetails.assignAll(
-            List<Map<String, dynamic>>.from(R['topics'] ?? []),
+            List<Map<String, dynamic>>.from(R['topic_details'] ?? []),
           );
 
           latestScore.value = R['latest_score'];

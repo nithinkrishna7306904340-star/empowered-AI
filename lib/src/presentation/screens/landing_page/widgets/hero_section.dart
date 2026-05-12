@@ -1,4 +1,4 @@
-// import 'dart:developer';
+import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 // import 'package:flutter/material.dart';
 // import 'package:google_fonts/google_fonts.dart';
 
@@ -290,9 +290,9 @@ class HeroSection extends StatelessWidget {
 
   const HeroSection({super.key, this.onStartDiagnostic, this.onSeeHowWorks});
 
-  final Color navy = const Color(0xff1F2E4A);
-  final Color red = const Color(0xffE63946);
-  final Color green = const Color(0xff00D084);
+  static const Color navy = AppColors.navyDark;
+  static const Color red = AppColors.red;
+  static const Color green = AppColors.green;
 
   @override
   Widget build(BuildContext context) {
@@ -333,14 +333,20 @@ class HeroSection extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           decoration: BoxDecoration(
-            color: Colors.green.withOpacity(.2),
+            color: AppColors.green.withOpacity(0.18),
             borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: AppColors.greenLight.withOpacity(0.28),
+              width: 1,
+            ),
           ),
           child: Text(
             "AI PERFORMANCE + MIND + RANK PLATFORM",
             style: GoogleFonts.dmMono(
-              color: green,
+              color: AppColors.greenLight,
               fontSize: isMobile ? 10 : 12,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 1.5,
             ),
           ),
         ),

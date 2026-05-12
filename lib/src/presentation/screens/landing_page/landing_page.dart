@@ -1,3 +1,4 @@
+import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 import 'package:empowered_ai/src/presentation/controller/onBoardingcontroller/onBoardingcontroller.dart';
 import 'package:empowered_ai/src/presentation/screens/landing_page/widgets/calm_reset_widget.dart';
 import 'package:empowered_ai/src/presentation/screens/landing_page/widgets/choose_your_path.dart';
@@ -17,7 +18,8 @@ import 'package:get/get.dart';
 class LandingPage extends StatelessWidget {
   LandingPage({super.key});
 
-  final Color navy = const Color(0xff1F2E4A);
+  // V6 dark navy used as the page chrome behind the hero gradient.
+  static const Color navy = AppColors.navyDark;
 
   final ScrollController scrollController = ScrollController();
 

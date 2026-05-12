@@ -12,11 +12,15 @@ class PaymentRepoImpl implements PaymentRepo {
   @override
   Future<Either<Failure, Map<String, dynamic>>> createPaymentOrder({
     required String courseId,
+    required bool directPurchase,
   }) async {
     try {
       final url = "${Url.baseUrl}/${Url.requestPayment}";
 
-      final data = jsonEncode({"course_id": courseId});
+      final data = jsonEncode({
+        "course_id": courseId,
+        "direct_purchase": directPurchase,
+      });
       final response = await DioClient.dio.post(url, data: data);
 
       if (response.statusCode == 200) {

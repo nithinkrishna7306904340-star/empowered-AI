@@ -1,10 +1,8 @@
 import 'package:empowered_ai/src/presentation/controller/auth/auth_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-
-/// Forgot-password sub-steps
-enum ForgotStep { none, enterEmail, enterOtp }
 
 class Auth extends StatelessWidget {
   Auth({super.key});
@@ -24,16 +22,10 @@ class Auth extends StatelessWidget {
   final newPasswordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
 
-  /// Local forgot-password state
-  final Rx<ForgotStep> forgotStep = ForgotStep.none.obs;
-
   final Color red = const Color(0xffD72638);
   final Color navy = const Color(0xff1A2B4A);
   final Color gray = const Color(0xff6B7280);
 
-  // ─────────────────────────────────────────────────────────────────────────────
-  //  ROOT
-  // ─────────────────────────────────────────────────────────────────────────────
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -65,12 +57,9 @@ class Auth extends StatelessWidget {
     );
   }
 
-  // ─────────────────────────────────────────────────────────────────────────────
-  //  BODY SWITCHER
-  // ─────────────────────────────────────────────────────────────────────────────
   Widget _body() {
-    // Forgot-password screens take priority when active
-    if (forgotStep.value != ForgotStep.none) {
+    /// Forgot password flow
+    if (controller.forgotStep.value != ForgotStep.none) {
       return _forgotPasswordBody();
     }
 
@@ -78,7 +67,6 @@ class Auth extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        /// Title
         Text(
           "Welcome to EmpowerED",
           style: GoogleFonts.outfit(
@@ -89,29 +77,31 @@ class Auth extends StatelessWidget {
         ),
         const SizedBox(height: 6),
 
-        /// Subtitle
         Text(
           "Save your progress & track your rank improvement",
           style: GoogleFonts.outfit(fontSize: 13, color: gray),
         ),
+
         const SizedBox(height: 20),
 
-        /// Tabs
         Row(children: [_tab("Login", true), _tab("Register", false)]),
+
         const SizedBox(height: 20),
 
         /// LOGIN
         if (controller.isLogin.value) ...[
           _input("Email or Mobile Number", controller: emailController),
+
           const SizedBox(height: 12),
+
           _input("Password", controller: passwordController, isPassword: true),
+
           const SizedBox(height: 10),
 
-          /// Forgot password link
           Align(
             alignment: Alignment.centerRight,
             child: GestureDetector(
-              onTap: () => forgotStep.value = ForgotStep.enterEmail,
+              onTap: controller.openForgotPassword,
               child: Text(
                 "Forgot Password?",
                 style: GoogleFonts.outfit(
@@ -122,32 +112,48 @@ class Auth extends StatelessWidget {
               ),
             ),
           ),
+
           const SizedBox(height: 14),
+
           _button("Login"),
         ]
-        /// REGISTER FORM
+        /// REGISTER
         else if (!controller.isOtpStep.value) ...[
           _input("Full Name", controller: nameController),
+
           const SizedBox(height: 12),
+
           _input("Email", controller: emailController),
+
           const SizedBox(height: 12),
+
           _input("Mobile Number", controller: mobileController),
+
           const SizedBox(height: 12),
+
           _input("Password", controller: passwordController, isPassword: true),
+
           const SizedBox(height: 18),
+
           _button("Create Account"),
         ]
-        /// OTP SCREEN (registration)
+        /// OTP SCREEN
         else ...[
           Text(
             "Enter OTP sent to ${emailController.text}",
             style: GoogleFonts.outfit(fontSize: 13, color: gray),
           ),
+
           const SizedBox(height: 16),
+
           _input("Enter OTP", controller: otpController),
+
           const SizedBox(height: 18),
+
           _otpButton(),
+
           const SizedBox(height: 10),
+
           GestureDetector(
             onTap: () => controller.isOtpStep.value = false,
             child: Text(
@@ -158,6 +164,7 @@ class Auth extends StatelessWidget {
         ],
 
         const SizedBox(height: 14),
+
         Center(
           child: Text(
             "Takes less than 30 seconds · No spam",
@@ -168,26 +175,21 @@ class Auth extends StatelessWidget {
     );
   }
 
-  // ─────────────────────────────────────────────────────────────────────────────
-  //  FORGOT PASSWORD BODY
-  // ─────────────────────────────────────────────────────────────────────────────
   Widget _forgotPasswordBody() {
-    final isEmailStep = forgotStep.value == ForgotStep.enterEmail;
+    final isEmailStep = controller.forgotStep.value == ForgotStep.enterEmail;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        /// Back button
         GestureDetector(
           onTap: () {
-            forgotStep.value = ForgotStep.none;
+            controller.closeForgotPassword();
+
             forgotEmailController.clear();
             forgotOtpController.clear();
             newPasswordController.clear();
             confirmPasswordController.clear();
-
-            controller.forgotpassword(email: forgotEmailController.text);
           },
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -201,9 +203,9 @@ class Auth extends StatelessWidget {
             ],
           ),
         ),
+
         const SizedBox(height: 20),
 
-        /// Title
         Text(
           isEmailStep ? "Forgot Password" : "Reset Password",
           style: GoogleFonts.outfit(
@@ -212,45 +214,55 @@ class Auth extends StatelessWidget {
             color: navy,
           ),
         ),
+
         const SizedBox(height: 6),
 
-        /// Subtitle
         Text(
           isEmailStep
               ? "Enter your registered email to receive a reset OTP"
               : "Enter the OTP sent to ${forgotEmailController.text} and set your new password",
           style: GoogleFonts.outfit(fontSize: 13, color: gray),
         ),
+
         const SizedBox(height: 24),
 
-        // ── STEP 1: Enter Email ──────────────────────────────────────────────
+        /// STEP 1
         if (isEmailStep) ...[
           _input("Registered Email", controller: forgotEmailController),
+
           const SizedBox(height: 18),
+
           _actionButton(
             label: "Send OTP",
-            onTap: () async {
-              if (forgotEmailController.text.trim().isEmpty) return;
-              forgotStep.value = ForgotStep.enterOtp;
+            onTap: () {
+              controller.forgotpassword(
+                email: forgotEmailController.text.trim(),
+              );
             },
           ),
         ]
-        // ── STEP 2: OTP + New Password ───────────────────────────────────────
+        /// STEP 2
         else ...[
           _input("Enter OTP", controller: forgotOtpController),
+
           const SizedBox(height: 12),
+
           _input(
             "New Password",
             controller: newPasswordController,
             isPassword: true,
           ),
+
           const SizedBox(height: 12),
+
           _input(
             "Confirm Password",
             controller: confirmPasswordController,
             isPassword: true,
           ),
+
           const SizedBox(height: 18),
+
           _actionButton(
             label: "Reset Password",
             onTap: () async {
@@ -258,45 +270,42 @@ class Auth extends StatelessWidget {
               final newPass = newPasswordController.text;
               final confirmPass = confirmPasswordController.text;
 
-              if (otp.isEmpty || newPass.isEmpty || confirmPass.isEmpty) return;
-              if (newPass != confirmPass) {
-                Get.snackbar(
-                  "Mismatch",
-                  "Passwords do not match",
-                  backgroundColor: const Color(0xffD72638),
-                  colorText: Colors.white,
-                  snackPosition: SnackPosition.BOTTOM,
-                );
+              if (otp.isEmpty || newPass.isEmpty || confirmPass.isEmpty) {
                 return;
               }
 
-              // TODO: call controller.resetPassword(
-              //   email: forgotEmailController.text,
-              //   otp: otp,
-              //   newPassword: newPass,
-              // )
-              // On success — go back to login:
-              forgotStep.value = ForgotStep.none;
-              forgotEmailController.clear();
-              forgotOtpController.clear();
-              newPasswordController.clear();
-              confirmPasswordController.clear();
-              controller.switchTab(true); // ensure login tab is active
-              Get.snackbar(
-                "Success",
-                "Password reset successful. Please login.",
-                backgroundColor: const Color(0xff1A2B4A),
-                colorText: Colors.white,
-                snackPosition: SnackPosition.BOTTOM,
+              if (newPass != confirmPass) {
+                Fluttertoast.showToast(
+                  msg: "Passwords do not match",
+                  toastLength: Toast.LENGTH_SHORT,
+                  gravity: ToastGravity.CENTER,
+                  timeInSecForIosWeb: 3,
+                  backgroundColor: const Color(0xFF010029),
+                  textColor: Colors.white,
+                  fontSize: 14.0,
+                  webPosition: "center",
+                  webBgColor: "#D72638",
+                  webShowClose: true,
+                );
+
+                return;
+              }
+
+              controller.verifyNewPassword(
+                newpasswrd: newPass,
+                otp: otp,
+                email: forgotEmailController.text.trim(),
               );
             },
           ),
+
           const SizedBox(height: 12),
 
-          /// Resend OTP
           GestureDetector(
             onTap: () {
-              // TODO: controller.sendForgotPasswordOtp(forgotEmailController.text)
+              controller.forgotpassword(
+                email: forgotEmailController.text.trim(),
+              );
             },
             child: Text(
               "Resend OTP",
@@ -312,10 +321,6 @@ class Auth extends StatelessWidget {
     );
   }
 
-  // ─────────────────────────────────────────────────────────────────────────────
-  //  SHARED WIDGETS
-  // ─────────────────────────────────────────────────────────────────────────────
-
   Widget _tab(String text, bool isLoginTab) {
     return Expanded(
       child: GestureDetector(
@@ -330,7 +335,9 @@ class Auth extends StatelessWidget {
                 color: controller.isLogin.value == isLoginTab ? red : navy,
               ),
             ),
+
             const SizedBox(height: 10),
+
             Container(
               height: 2,
               color: controller.isLogin.value == isLoginTab
@@ -362,12 +369,7 @@ class Auth extends StatelessWidget {
           horizontal: 14,
           vertical: 12,
         ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(6),
-          borderSide: BorderSide(
-            color: const Color(0xff1A2B4A).withOpacity(.1),
-          ),
-        ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(6)),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(6),
           borderSide: BorderSide(
@@ -382,7 +384,6 @@ class Auth extends StatelessWidget {
     );
   }
 
-  /// Primary button used in Login / Register flows (reads controller.isLoading)
   Widget _button(String title) {
     return SizedBox(
       width: double.infinity,
@@ -390,26 +391,24 @@ class Auth extends StatelessWidget {
       child: Obx(
         () => ElevatedButton(
           onPressed: () {
-            if (controller.isLogin.value &&
-                controller.isLoading.value == false) {
+            if (controller.isLoading.value) return;
+
+            if (controller.isLogin.value) {
               controller.loginUser(
                 email: emailController.text,
                 password: passwordController.text,
               );
             } else {
-              if (controller.isLoading.value == false) {
-                controller.requestOtp(
-                  name: nameController.text,
-                  email: emailController.text,
-                  mobile: mobileController.text,
-                  password: passwordController.text,
-                );
-              }
+              controller.requestOtp(
+                name: nameController.text,
+                email: emailController.text,
+                mobile: mobileController.text,
+                password: passwordController.text,
+              );
             }
           },
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xffD72638),
-            disabledBackgroundColor: const Color(0xffD72638),
+            backgroundColor: red,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8),
             ),
@@ -437,30 +436,6 @@ class Auth extends StatelessWidget {
     );
   }
 
-  /// Simple async action button used in forgot-password flow
-  Widget _actionButton({required String label, required VoidCallback onTap}) {
-    return SizedBox(
-      width: double.infinity,
-      height: 48,
-      child: ElevatedButton(
-        onPressed: onTap,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: red,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          elevation: 0,
-        ),
-        child: Text(
-          label,
-          style: GoogleFonts.outfit(
-            fontWeight: FontWeight.w700,
-            fontSize: 14,
-            color: Colors.white,
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _otpButton() {
     return SizedBox(
       width: double.infinity,
@@ -468,12 +443,12 @@ class Auth extends StatelessWidget {
       child: Obx(
         () => ElevatedButton(
           onPressed: () {
-            if (controller.isLoading.value == false) {
-              controller.verifyOtp(
-                otp: otpController.text,
-                email: emailController.text,
-              );
-            }
+            if (controller.isLoading.value) return;
+
+            controller.verifyOtp(
+              otp: otpController.text,
+              email: emailController.text,
+            );
           },
           style: ElevatedButton.styleFrom(
             backgroundColor: red,
@@ -499,6 +474,38 @@ class Auth extends StatelessWidget {
                   ),
                 ),
         ),
+      ),
+    );
+  }
+
+  Widget _actionButton({required String label, required VoidCallback onTap}) {
+    return SizedBox(
+      width: double.infinity,
+      height: 48,
+      child: ElevatedButton(
+        onPressed: onTap,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: red,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          elevation: 0,
+        ),
+        child: controller.isLoading.value
+            ? const SizedBox(
+                height: 18,
+                width: 18,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: Colors.white,
+                ),
+              )
+            : Text(
+                "Verify OTP",
+                style: GoogleFonts.outfit(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 14,
+                  color: Colors.white,
+                ),
+              ),
       ),
     );
   }

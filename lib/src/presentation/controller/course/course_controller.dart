@@ -85,7 +85,10 @@ class CourseController extends GetxController {
     try {
       paymentLoading.value = true;
 
-      final res = await _paymentRepo.createPaymentOrder(courseId: courseId);
+      final res = await _paymentRepo.createPaymentOrder(
+        courseId: courseId,
+        directPurchase: _isdirectPurchase(),
+      );
 
       await res.fold(
         (failure) async {
@@ -116,6 +119,14 @@ class CourseController extends GetxController {
       log("💥 purchase error: $e");
 
       _showToast("Payment failed");
+    }
+  }
+
+  bool _isdirectPurchase() {
+    if (currentCourse.value.isEnrolled) {
+      return false;
+    } else {
+      return true;
     }
   }
 

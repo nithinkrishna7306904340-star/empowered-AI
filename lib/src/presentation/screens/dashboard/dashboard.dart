@@ -96,41 +96,100 @@ class DashboardScreen extends StatelessWidget {
                 else if (isEmpty)
                   const EmptyDashboard()
                 else ...[
-                  // ── 3 stat cards ──
-                  Row(
-                    children: [
-                      Expanded(
-                        child: StatCard(
-                          imagePath: '',
-                          label: 'Score',
-                          accent: AppColors.navy,
-                          value:
-                              '${ctrl.latestScore.value ?? 0}/${ctrl.totalQuestions.value ?? 0}',
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: StatCard(
-                          imagePath: '',
-                          label: 'Rank',
-                          accent: AppColors.red,
-                          value: ctrl.rank.value?.toString() ?? '--',
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: StatCard(
-                          imagePath: '',
-                          label: 'Percentile',
-                          accent: AppColors.green,
-                          value: ctrl.percentile.value != null
-                              ? '${ctrl.percentile.value!.toStringAsFixed(1)}%'
-                              : '--',
-                        ),
-                      ),
-                    ],
+                  // ── 4 stat cards ──
+                  LayoutBuilder(
+                    builder: (context, c) {
+                      final twoCols = c.maxWidth < 720;
+                      final score = StatCard(
+                        imagePath: '',
+                        label: 'Score',
+                        accent: AppColors.navy,
+                        value:
+                            '${ctrl.latestScore.value ?? 0}/${ctrl.totalQuestions.value ?? 0}',
+                      );
+                      final rank = StatCard(
+                        imagePath: '',
+                        label: 'Rank',
+                        accent: AppColors.red,
+                        value: ctrl.rank.value != null
+                            ? '#${ctrl.rank.value}'
+                            : '--',
+                      );
+                      final percentile = StatCard(
+                        imagePath: '',
+                        label: 'Percentile',
+                        accent: AppColors.green,
+                        value: ctrl.percentile.value != null
+                            ? '${ctrl.percentile.value!.toStringAsFixed(1)}%'
+                            : '--',
+                      );
+                      // Backend sends accuracy already in 0-100 range (result_page.dart
+                      // displays `${result.accuracy}%` directly without multiplication).
+                      // If a server ever switches to 0-1 fraction we auto-promote.
+                      final acc = ctrl.accuracy.value;
+                      final accPct = acc == null
+                          ? null
+                          : (acc <= 1 ? acc * 100 : acc);
+                      final accuracy = StatCard(
+                        imagePath: '',
+                        label: 'Accuracy',
+                        accent: AppColors.navyMid,
+                        value: accPct != null
+                            ? '${accPct.toStringAsFixed(0)}%'
+                            : '--',
+                      );
+                      if (twoCols) {
+                        return Column(
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(child: score),
+                                const SizedBox(width: 12),
+                                Expanded(child: rank),
+                              ],
+                            ),
+                            const SizedBox(height: 12),
+                            Row(
+                              children: [
+                                Expanded(child: percentile),
+                                const SizedBox(width: 12),
+                                Expanded(child: accuracy),
+                              ],
+                            ),
+                          ],
+                        );
+                      }
+                      return Row(
+                        children: [
+                          Expanded(child: score),
+                          const SizedBox(width: 12),
+                          Expanded(child: rank),
+                          const SizedBox(width: 12),
+                          Expanded(child: percentile),
+                          const SizedBox(width: 12),
+                          Expanded(child: accuracy),
+                        ],
+                      );
+                    },
                   ),
-                  const SizedBox(height: 22),
+                  const SizedBox(height: 14),
+                  if (ctrl.correctAnswers.value != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 14),
+                      child: Text(
+                        '✓ ${ctrl.correctAnswers.value} correct out of ${ctrl.totalQuestions.value ?? 0}',
+                        style: GoogleFonts.outfit(
+                          fontSize: 13,
+                          color: AppColors.gray,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  if (ctrl.recentScores.length >= 2) ...[
+                    _RecentScoresChart(scores: ctrl.recentScores.toList()),
+                    const SizedBox(height: 14),
+                  ],
+                  const SizedBox(height: 8),
 
                   // ── Preparation mode badge ──
                   Container(
@@ -174,7 +233,11 @@ class DashboardScreen extends StatelessWidget {
                                 ),
                               ),
                             if (hasWeakAreas) const SizedBox(width: 18),
-                            const Expanded(child: AIInsightsWidget()),
+                            Expanded(
+                              child: AIInsightsWidget(
+                                advice: ctrl.mentorAdvice.toList(),
+                              ),
+                            ),
                           ],
                         );
                       }
@@ -184,7 +247,9 @@ class DashboardScreen extends StatelessWidget {
                           if (hasWeakAreas)
                             WeakAreasWidget(weakAreas: ctrl.dashboardweakAreas),
                           if (hasWeakAreas) const SizedBox(height: 18),
-                          const AIInsightsWidget(),
+                          AIInsightsWidget(
+                            advice: ctrl.mentorAdvice.toList(),
+                          ),
                         ],
                       );
                     },
@@ -197,5 +262,104 @@ class DashboardScreen extends StatelessWidget {
         ),
       );
     });
+  }
+}
+
+/// Compact bar chart for recent_scores (last N exam attempts).
+/// Highlights the latest bar in red, others in navy with reduced opacity.
+class _RecentScoresChart extends StatelessWidget {
+  final List<int> scores;
+  const _RecentScoresChart({required this.scores});
+
+  @override
+  Widget build(BuildContext context) {
+    final maxScore = scores.fold<int>(0, (m, s) => s > m ? s : m);
+    final scale = maxScore == 0 ? 1.0 : 100.0 / maxScore;
+    final latestIdx = scores.length - 1;
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(AppRadii.lg),
+        border: Border.all(color: AppColors.border, width: 1),
+        boxShadow: AppShadows.card,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'RECENT SCORES',
+            style: GoogleFonts.dmMono(
+              fontSize: 10,
+              fontWeight: FontWeight.w500,
+              letterSpacing: 1.4,
+              color: AppColors.grayMuted,
+            ),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            height: 60,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: scores.asMap().entries.map((e) {
+                final i = e.key;
+                final s = e.value;
+                final isLatest = i == latestIdx;
+                return Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Container(
+                          height: (s * scale).clamp(4.0, 60.0),
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.bottomCenter,
+                              end: Alignment.topCenter,
+                              colors: isLatest
+                                  ? const [AppColors.redDark, AppColors.red]
+                                  : [
+                                      AppColors.navy.withValues(alpha: 0.35),
+                                      AppColors.navy.withValues(alpha: 0.6),
+                                    ],
+                            ),
+                            borderRadius: const BorderRadius.vertical(
+                              top: Radius.circular(4),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'older →',
+                style: GoogleFonts.outfit(
+                  fontSize: 11,
+                  color: AppColors.gray,
+                ),
+              ),
+              Text(
+                'latest',
+                style: GoogleFonts.outfit(
+                  fontSize: 11,
+                  color: AppColors.red,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
   }
 }

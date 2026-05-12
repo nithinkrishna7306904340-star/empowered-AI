@@ -25,7 +25,20 @@ class InsightItem {
 }
 
 class AIInsightsWidget extends StatelessWidget {
-  const AIInsightsWidget({super.key});
+  /// Real mentor advice from `/analytics/dashboard`. When non-empty, each
+  /// string becomes its own insight card (cycling through navy / red /
+  /// green palette icons). When empty (e.g. dashboard not yet fetched),
+  /// the widget falls back to the demo set below so the screen never
+  /// looks broken.
+  final List<String> advice;
+
+  const AIInsightsWidget({super.key, this.advice = const <String>[]});
+
+  static const _fallbackPalette = <(IconData, Color, Color)>[
+    (Icons.error_outline_rounded, AppColors.red, Color(0xFFFEE2E2)),
+    (Icons.push_pin_rounded, AppColors.navy, Color(0xFFE0E7FF)),
+    (Icons.check_circle_rounded, AppColors.green, Color(0xFFD1FAE5)),
+  ];
 
   static const List<InsightItem> _insights = [
     InsightItem(
@@ -59,6 +72,23 @@ class AIInsightsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Build the list of insight cards: prefer real backend mentor_advice
+    // (one card per string, palette-cycled icon), otherwise fall back to
+    // the curated demo set.
+    final realCards = advice.asMap().entries.map((e) {
+      final palette = _fallbackPalette[e.key % _fallbackPalette.length];
+      return InsightItem(
+        title: 'AI Mentor',
+        message: e.value,
+        boldWords: const [],
+        icon: palette.$1,
+        iconColor: palette.$2,
+        iconBgColor: palette.$3,
+      );
+    }).toList();
+
+    final cards = realCards.isNotEmpty ? realCards : _insights;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -90,7 +120,7 @@ class AIInsightsWidget extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 16),
-        ..._insights.map(
+        ...cards.map(
           (item) => Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: _InsightCard(item: item),

@@ -453,9 +453,17 @@ class _EnrolledBanner extends StatelessWidget {
   const _EnrolledBanner({required this.expiresAt});
 
   String formatDate(String value) {
-    final utcDate = DateTime.parse(value).toLocal();
-
-    return DateFormat('dd MMM yyyy, hh:mm a').format(utcDate);
+    // Defensive: trialEndsAt can be null on paid courses (no expiry) or
+    // when the backend hasn't set it yet. Callers interpolate it via
+    // `'${liveCourse.trialEndsAt}'` which produces the literal string
+    // 'null' — DateTime.parse('null') would throw FormatException.
+    if (value.isEmpty || value == 'null') return 'lifetime';
+    try {
+      final utcDate = DateTime.parse(value).toLocal();
+      return DateFormat('dd MMM yyyy, hh:mm a').format(utcDate);
+    } catch (_) {
+      return value;
+    }
   }
 
   @override

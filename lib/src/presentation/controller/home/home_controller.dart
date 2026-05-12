@@ -182,7 +182,11 @@ class HomeController extends GetxController {
           errorindashBoardfetch.value = true;
         },
         (R) {
-          recentScores.assignAll(List<int>.from(R['recent_scores'] ?? []));
+          recentScores.assignAll(
+            ((R['recent_scores'] as List?) ?? [])
+                .map((e) => (e is num) ? e.round() : 0)
+                .toList(),
+          );
 
           dashboardweakAreas.assignAll(
             List<String>.from(R['weak_areas'] ?? []),

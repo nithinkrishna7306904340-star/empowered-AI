@@ -113,11 +113,22 @@ class AppDrawer extends StatelessWidget {
                     ),
                     Obx(
                       () => DrawerMenuItem(
-                        icon: Icons.person,
-                        label: "Profile",
+                        icon: Icons.self_improvement_rounded,
+                        label: "Calm Corner",
                         isActive: ctrl.currentIndex.value == 3,
                         onTap: () {
                           ctrl.currentIndex.value = 3;
+                          Get.back();
+                        },
+                      ),
+                    ),
+                    Obx(
+                      () => DrawerMenuItem(
+                        icon: Icons.person,
+                        label: "Profile",
+                        isActive: ctrl.currentIndex.value == 4,
+                        onTap: () {
+                          ctrl.currentIndex.value = 4;
                           Get.back();
                         },
                       ),

@@ -12,6 +12,12 @@ class PersonalInfoCard extends StatelessWidget {
   final String phone;
   final String dob;
   final String gender;
+  // Optional onboarding fields from /profile/me — shown only if backend
+  // populates them. Each is null until an onboarding flow collects them.
+  final String? targetExam;
+  final String? level;
+  final List<String>? preferredSubjects;
+  final String? studyGoal;
 
   const PersonalInfoCard({
     super.key,
@@ -20,6 +26,10 @@ class PersonalInfoCard extends StatelessWidget {
     required this.phone,
     required this.dob,
     required this.gender,
+    this.targetExam,
+    this.level,
+    this.preferredSubjects,
+    this.studyGoal,
   });
 
   @override
@@ -73,6 +83,16 @@ class PersonalInfoCard extends StatelessWidget {
             ],
           ),
           _infoField('Gender', gender),
+          if ((targetExam ?? '').isNotEmpty)
+            _infoField('Target Exam', targetExam!),
+          if ((level ?? '').isNotEmpty) _infoField('Level', level!),
+          if (preferredSubjects != null && preferredSubjects!.isNotEmpty)
+            _infoField(
+              'Preferred Subjects',
+              preferredSubjects!.join(', '),
+            ),
+          if ((studyGoal ?? '').isNotEmpty)
+            _infoField('Study Goal', studyGoal!),
         ],
       ),
     );

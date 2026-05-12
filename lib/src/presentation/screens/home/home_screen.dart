@@ -1,5 +1,6 @@
 import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 import 'package:empowered_ai/src/presentation/controller/home/home_controller.dart';
+import 'package:empowered_ai/src/presentation/screens/calmcorner/calm_corner.dart';
 import 'package:empowered_ai/src/presentation/screens/courses/courses.dart';
 import 'package:empowered_ai/src/presentation/screens/dashboard/dashboard.dart';
 import 'package:empowered_ai/src/presentation/screens/exam_card/exam_card.dart';
@@ -40,7 +41,13 @@ class HomeScreen extends StatelessWidget {
                 ),
 
                 title: Obx(() {
-                  final titles = ["Home", "Dashboard", "Exams", "Profile"];
+                  final titles = [
+                    "Home",
+                    "Dashboard",
+                    "Exams",
+                    "Calm Corner",
+                    "Profile",
+                  ];
                   final title = titles[ctrl.currentIndex.value];
 
                   return Row(
@@ -90,16 +97,7 @@ class HomeScreen extends StatelessWidget {
                   );
                 }),
 
-                actions: [
-                  IconButton(
-                    icon: const Icon(
-                      Icons.notifications_none,
-                      color: Colors.white,
-                    ),
-                    onPressed: () {},
-                  ),
-                  const SizedBox(width: 4),
-                ],
+                actions: const [SizedBox(width: 4)],
               ),
             ),
 
@@ -114,8 +112,9 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   Courses(),
                   const DashboardScreen(),
-                  ExamCard(),
-                  Profile(),
+                  const ExamCard(),
+                  const CalmCorner(),
+                  const Profile(),
                 ],
               ),
             ),

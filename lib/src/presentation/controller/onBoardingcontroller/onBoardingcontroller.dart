@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:empowered_ai/src/data/services/profile_prefs/profile_prefs.dart';
 import 'package:empowered_ai/src/data/services/storage_services/storage_services.dart';
 import 'package:empowered_ai/src/presentation/screens/home/home_screen.dart';
 import 'package:empowered_ai/src/presentation/screens/landing_page/landing_page.dart';
@@ -73,6 +74,7 @@ class LandingPageController extends GetxController {
       EasyLoading.show();
 
       await StorageService.clear();
+      await ProfilePrefs.clear();
 
       Get.offAll(() => LandingPage());
     } catch (e) {

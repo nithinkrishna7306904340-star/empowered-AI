@@ -1,7 +1,9 @@
 // Profile header card — V6 .pf-card design.
 //
 // Avatar + name/email row, divider, and three centered stats
-// (Tests Taken / Avg Score / Global Rank).
+// (Tests Taken / Avg Score / Global Rank). The avatar is the emoji
+// currently saved in ProfilePrefs (default 🧑‍🎓). The red pencil overlay
+// fires `onEdit` so the parent can open the Edit Profile sheet.
 import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 import 'package:empowered_ai/src/presentation/screens/profile/widgets/stat_item.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +15,8 @@ class ProfileHeaderCard extends StatelessWidget {
   final String testsTaken;
   final String avgScore;
   final String globalRank;
+  final String avatar;
+  final VoidCallback? onEdit;
 
   const ProfileHeaderCard({
     super.key,
@@ -21,6 +25,8 @@ class ProfileHeaderCard extends StatelessWidget {
     required this.testsTaken,
     required this.avgScore,
     required this.globalRank,
+    required this.avatar,
+    this.onEdit,
   });
 
   @override
@@ -56,34 +62,44 @@ class ProfileHeaderCard extends StatelessWidget {
                       ],
                     ),
                     alignment: Alignment.center,
-                    child: const Icon(
-                      Icons.person_rounded,
-                      size: 38,
-                      color: AppColors.grayMuted,
+                    child: Text(
+                      avatar,
+                      style: const TextStyle(fontSize: 38, height: 1),
                     ),
                   ),
                   Positioned(
                     bottom: 0,
                     right: 0,
-                    child: Container(
-                      width: 26,
-                      height: 26,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: AppColors.red,
-                        border: Border.all(color: Colors.white, width: 2.5),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.red.withValues(alpha: 0.35),
-                            blurRadius: 12,
-                            offset: const Offset(0, 4),
+                    child: Material(
+                      color: Colors.transparent,
+                      shape: const CircleBorder(),
+                      child: InkWell(
+                        customBorder: const CircleBorder(),
+                        onTap: onEdit,
+                        child: Container(
+                          width: 28,
+                          height: 28,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.red,
+                            border: Border.all(
+                              color: Colors.white,
+                              width: 2.5,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.red.withValues(alpha: 0.35),
+                                blurRadius: 12,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                      child: const Icon(
-                        Icons.edit_rounded,
-                        size: 12,
-                        color: Colors.white,
+                          child: const Icon(
+                            Icons.edit_rounded,
+                            size: 13,
+                            color: Colors.white,
+                          ),
+                        ),
                       ),
                     ),
                   ),

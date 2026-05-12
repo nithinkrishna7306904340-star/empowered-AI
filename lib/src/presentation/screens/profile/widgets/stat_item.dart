@@ -1,3 +1,5 @@
+// Single stat item used in the profile header — V6 styling.
+import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -18,20 +20,21 @@ class StatItem extends StatelessWidget {
     return Column(
       children: [
         Text(
-          title.toUpperCase(),
-          style: GoogleFonts.inter(
-            fontSize: 12,
-            color: Color(0xff434654),
-            fontWeight: FontWeight.w700,
+          value,
+          style: GoogleFonts.playfairDisplay(
+            fontSize: 22,
+            fontWeight: FontWeight.w900,
+            color: color,
           ),
         ),
         const SizedBox(height: 4),
         Text(
-          value,
-          style: GoogleFonts.inter(
-            fontSize: 24,
-            fontWeight: FontWeight.w600,
-            color: color,
+          title.toUpperCase(),
+          style: GoogleFonts.dmMono(
+            fontSize: 10,
+            color: AppColors.grayMuted,
+            fontWeight: FontWeight.w500,
+            letterSpacing: 1.2,
           ),
         ),
       ],

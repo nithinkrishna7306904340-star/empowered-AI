@@ -1,3 +1,8 @@
+// Personal info card — V6 design.
+//
+// Section title + read-only field rows. Each field is rendered as a label
+// + a soft-gray pill containing the value.
+import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -20,44 +25,54 @@ class PersonalInfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(16),
-      decoration: _cardDecoration(),
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(AppRadii.lg),
+        border: Border.all(color: AppColors.border, width: 1),
+        boxShadow: AppShadows.card,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              SizedBox(
-                height: 16,
-                width: 16,
-                child: Image.asset("assets/images/personal_icon.png"),
+              Container(
+                width: 28,
+                height: 28,
+                decoration: BoxDecoration(
+                  color: AppColors.iconBgNavy,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const Icon(
+                  Icons.person_outline_rounded,
+                  size: 16,
+                  color: AppColors.navy,
+                ),
               ),
-              SizedBox(width: 4),
+              const SizedBox(width: 10),
               Text(
-                "Personal Information",
-                style: GoogleFonts.inter(
+                'Personal Information',
+                style: GoogleFonts.playfairDisplay(
                   fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: const Color(0xff111C2D),
+                  fontWeight: FontWeight.w900,
+                  color: AppColors.ink,
                 ),
               ),
             ],
           ),
-
-          const SizedBox(height: 16),
-
-          _infoField("Full Name", fullName),
-          _infoField("Email Address", email),
-
+          const SizedBox(height: 18),
+          _infoField('Full Name', fullName),
+          _infoField('Email Address', email),
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: _infoField("Phone", phone)),
+              Expanded(child: _infoField('Phone', phone)),
               const SizedBox(width: 10),
-              Expanded(child: _infoField("DOB", dob)),
+              Expanded(child: _infoField('DOB', dob)),
             ],
           ),
-
-          _infoField("Gender", gender),
+          _infoField('Gender', gender),
         ],
       ),
     );
@@ -65,50 +80,39 @@ class PersonalInfoCard extends StatelessWidget {
 
   Widget _infoField(String title, String value) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.only(bottom: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            title,
-            style: GoogleFonts.inter(
-              fontSize: 12,
-              color: const Color(0xff434654),
+            title.toUpperCase(),
+            style: GoogleFonts.dmMono(
+              fontSize: 10,
+              color: AppColors.grayMuted,
+              fontWeight: FontWeight.w500,
+              letterSpacing: 1.2,
             ),
           ),
           const SizedBox(height: 6),
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: BoxDecoration(
-              color: const Color(0xffEEF1F7),
-              borderRadius: BorderRadius.circular(8),
+              color: AppColors.surfaceMuted,
+              borderRadius: BorderRadius.circular(AppRadii.sm),
+              border: Border.all(color: AppColors.border, width: 1),
             ),
             child: Text(
               value,
-              style: GoogleFonts.inter(
-                fontSize: 16,
+              style: GoogleFonts.outfit(
+                fontSize: 14,
                 fontWeight: FontWeight.w500,
-                color: const Color(0xff111C2D),
+                color: AppColors.navy,
               ),
             ),
           ),
         ],
       ),
-    );
-  }
-
-  BoxDecoration _cardDecoration() {
-    return BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(12),
-      boxShadow: [
-        BoxShadow(
-          color: Colors.black.withOpacity(0.04),
-          blurRadius: 10,
-          offset: const Offset(0, 4),
-        ),
-      ],
     );
   }
 }

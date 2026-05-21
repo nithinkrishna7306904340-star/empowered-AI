@@ -28,11 +28,16 @@ class AuthRepoImpl implements AuthRepo {
       }
     } on DioException catch (e) {
       log("❌ Dio error: ${e.message}");
+      // Backend returns {"message": "..."} for both auth failures (401) and
+      // validation errors (422). Older code only checked `detail`, so every
+      // error fell back to "Something went wrong!" with no signal to the user.
+      final body = e.response?.data;
       return left(
         Failure(
-          message:
-              e.response?.data?['detail']?.toString() ??
-              "Something went wrong!",
+          message: body is Map
+              ? (body['message'] ?? body['detail'])?.toString() ??
+                    "Something went wrong!"
+              : "Something went wrong!",
         ),
       );
     } catch (e) {

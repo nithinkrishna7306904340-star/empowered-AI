@@ -1,3 +1,4 @@
+import 'package:empowered_ai/src/core/config/theme/app_theme.dart';
 import 'package:empowered_ai/src/data/models/course_model.dart';
 import 'package:empowered_ai/src/presentation/controller/course/course_controller.dart';
 import 'package:empowered_ai/src/presentation/controller/home/home_controller.dart';
@@ -5,6 +6,67 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
+
+// V6 subject palette — mirrors course_card.dart so the detail page
+// inherits the same accent the user tapped through.
+enum _Subject { biology, physics, chemistry, pg, mock }
+
+typedef _SubjectPalette = ({Color fg, Color iconBg, Color tagBg, String emoji, String label});
+
+_Subject _detectSubject(CourseModel c) {
+  final t = c.title.toLowerCase();
+  final e = c.exam.toUpperCase();
+  if (t.contains('mock')) return _Subject.mock;
+  if (e.contains('PG') ||
+      t.contains('clinical') ||
+      t.contains('pharma') ||
+      t.contains('pathology') ||
+      t.contains('biochem')) {
+    return _Subject.pg;
+  }
+  if (t.contains('chem') || t.contains('organic') || t.contains('inorganic')) {
+    return _Subject.chemistry;
+  }
+  if (t.contains('phys') || t.contains('mechanic') || t.contains('optic')) {
+    return _Subject.physics;
+  }
+  return _Subject.biology;
+}
+
+_SubjectPalette _paletteFor(CourseModel c) {
+  final t = c.title.toLowerCase();
+  switch (_detectSubject(c)) {
+    case _Subject.biology:
+      final emoji = t.contains('botany')
+          ? '🌱'
+          : t.contains('zoology')
+              ? '🐾'
+              : (t.contains('physiology') || t.contains('genetics'))
+                  ? '🧬'
+                  : '🌿';
+      return (fg: AppColors.green, iconBg: AppColors.iconBgGreen, tagBg: AppColors.tagBgBio, emoji: emoji, label: 'Biology');
+    case _Subject.physics:
+      final emoji = (t.contains('mechanic') || t.contains('optic')) ? '🔭' : '⚛️';
+      return (fg: AppColors.navy, iconBg: AppColors.iconBgNavy, tagBg: AppColors.tagBgPhy, emoji: emoji, label: 'Physics');
+    case _Subject.chemistry:
+      final emoji = t.contains('organic') && !t.contains('inorganic')
+          ? '🧪'
+          : t.contains('inorganic')
+              ? '🔬'
+              : '⚗️';
+      return (fg: AppColors.red, iconBg: AppColors.iconBgRed, tagBg: AppColors.tagBgChe, emoji: emoji, label: 'Chemistry');
+    case _Subject.pg:
+      final emoji = t.contains('biochem')
+          ? '🧫'
+          : (t.contains('pharma') || t.contains('pathology'))
+              ? '💊'
+              : '🏥';
+      return (fg: AppColors.navyMid, iconBg: AppColors.iconBgNavy, tagBg: AppColors.tagBgPhy, emoji: emoji, label: 'NEET PG');
+    case _Subject.mock:
+      final emoji = t.contains('pg') ? '📊' : '📋';
+      return (fg: AppColors.red, iconBg: AppColors.iconBgRed, tagBg: AppColors.tagBgChe, emoji: emoji, label: 'Mock Tests');
+  }
+}
 
 class CourseDetailScreen extends StatelessWidget {
   final String courseId;
@@ -29,18 +91,18 @@ class CourseDetailScreen extends StatelessWidget {
       final ctrl = Get.put(CourseController(course: liveCourse), tag: courseId);
 
       return Scaffold(
-        backgroundColor: const Color(0xFFF5F7FA),
+        backgroundColor: AppColors.surfaceMuted,
         appBar: AppBar(
-          backgroundColor: const Color(0xFFF5F7FA),
+          backgroundColor: AppColors.surfaceMuted,
           elevation: 0,
           leading: const SizedBox(),
           actions: [
             IconButton(
-              icon: const Icon(Icons.share_outlined, color: Color(0xFF010029)),
+              icon: const Icon(Icons.share_outlined, color: AppColors.navyDark),
               onPressed: () {},
             ),
             IconButton(
-              icon: const Icon(Icons.bookmark_border, color: Color(0xFF010029)),
+              icon: const Icon(Icons.bookmark_border, color: AppColors.navyDark),
               onPressed: () {},
             ),
             const SizedBox(width: 8),
@@ -75,12 +137,14 @@ class _DesktopLayout extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  _SubjectHeader(course: course),
+                  const SizedBox(height: 16),
                   Text(
                     "${course.title} Complete Program",
-                    style: GoogleFonts.inter(
+                    style: GoogleFonts.playfairDisplay(
                       fontSize: 32,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xFF010029),
+                      color: AppColors.navyDark,
                       height: 1.3,
                     ),
                   ),
@@ -124,13 +188,15 @@ class _MobileTabletLayout extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      _SubjectHeader(course: course),
+                      const SizedBox(height: 14),
                       Text(
                         "${course.title} Complete Program",
-                        style: GoogleFonts.inter(
-                          fontSize: 32,
+                        style: GoogleFonts.playfairDisplay(
+                          fontSize: 28,
                           fontWeight: FontWeight.w800,
-                          color: const Color(0xFF010029),
-                          height: 1.3,
+                          color: AppColors.navyDark,
+                          height: 1.25,
                         ),
                       ),
                       const SizedBox(height: 24),
@@ -175,23 +241,23 @@ class _PriceRow extends StatelessWidget {
       children: [
         Text(
           '₹${NumberFormat('#,##,###').format(price)}',
-          style: const TextStyle(
+          style: GoogleFonts.playfairDisplay(
             fontSize: 28,
             fontWeight: FontWeight.w900,
-            color: Color(0xFF010029),
+            color: AppColors.navyDark,
           ),
         ),
         const SizedBox(width: 10),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
-            color: const Color(0xFFE3F2FD),
-            borderRadius: BorderRadius.circular(6),
+            color: AppColors.iconBgNavy,
+            borderRadius: BorderRadius.circular(AppRadii.sm),
           ),
           child: const Text(
             'One-time payment',
             style: TextStyle(
-              color: Color(0xFF010029),
+              color: AppColors.navyDark,
               fontWeight: FontWeight.w600,
               fontSize: 12,
             ),
@@ -226,17 +292,109 @@ class _MetaChip extends StatelessWidget {
   const _MetaChip({required this.icon, required this.label});
 
   @override
-  Widget build(BuildContext context) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Icon(icon, size: 16, color: const Color(0xFF010029)),
-      const SizedBox(width: 5),
-      Text(
-        label,
-        style: const TextStyle(fontSize: 13, color: Color(0xFF555555)),
-      ),
-    ],
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+    decoration: BoxDecoration(
+      color: AppColors.iconBgNavy,
+      borderRadius: BorderRadius.circular(AppRadii.pill),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 14, color: AppColors.navyDark),
+        const SizedBox(width: 6),
+        Text(
+          label,
+          style: GoogleFonts.outfit(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: AppColors.navyDark,
+          ),
+        ),
+      ],
+    ),
   );
+}
+
+// V6 subject header: icon tile + subject pill, taken from the course
+// card the user tapped through. Gives the detail page a colored
+// anchor instead of dropping straight into a navy title.
+class _SubjectHeader extends StatelessWidget {
+  final CourseModel course;
+  const _SubjectHeader({required this.course});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = _paletteFor(course);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 44,
+          height: 44,
+          decoration: BoxDecoration(
+            color: p.iconBg,
+            borderRadius: BorderRadius.circular(AppRadii.md),
+          ),
+          alignment: Alignment.center,
+          child: Text(p.emoji, style: const TextStyle(fontSize: 22)),
+        ),
+        const SizedBox(width: 10),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          decoration: BoxDecoration(
+            color: p.tagBg,
+            borderRadius: BorderRadius.circular(AppRadii.pill),
+          ),
+          child: Text(
+            p.label.toUpperCase(),
+            style: GoogleFonts.dmMono(
+              fontSize: 10,
+              fontWeight: FontWeight.w500,
+              letterSpacing: 1.1,
+              color: p.fg,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// Section heading: Playfair Display title (matches the hero) with a
+// 32px red accent bar underneath. Used for "About Course",
+// "What Will I Learn?", "A Course By".
+class _SectionTitle extends StatelessWidget {
+  final String label;
+  final double fontSize;
+  const _SectionTitle(this.label, {this.fontSize = 22});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: GoogleFonts.playfairDisplay(
+            fontSize: fontSize,
+            fontWeight: FontWeight.w800,
+            color: AppColors.navyDark,
+            height: 1.2,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Container(
+          width: 32,
+          height: 3,
+          decoration: BoxDecoration(
+            color: AppColors.red,
+            borderRadius: BorderRadius.circular(2),
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 class _SectionTabBar extends StatelessWidget {
@@ -246,7 +404,7 @@ class _SectionTabBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: Color(0xFFE0E0E0))),
+        border: Border(bottom: BorderSide(color: AppColors.border)),
       ),
       child: const Row(
         children: [_TabItem(label: 'Course Info', isActive: true)],
@@ -266,17 +424,18 @@ class _TabItem extends StatelessWidget {
     decoration: BoxDecoration(
       border: Border(
         bottom: BorderSide(
-          color: isActive ? const Color(0xFF010029) : Colors.transparent,
-          width: 2.5,
+          color: isActive ? AppColors.red : Colors.transparent,
+          width: 3,
         ),
       ),
     ),
     child: Text(
       label,
       style: TextStyle(
-        color: isActive ? const Color(0xFF010029) : Colors.grey,
-        fontWeight: isActive ? FontWeight.w700 : FontWeight.w400,
+        color: isActive ? AppColors.navyDark : AppColors.gray,
+        fontWeight: isActive ? FontWeight.w800 : FontWeight.w500,
         fontSize: 14,
+        letterSpacing: 0.2,
       ),
     ),
   );
@@ -291,21 +450,15 @@ class _AboutSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'About Course',
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w800,
-            color: Color(0xFF010029),
-          ),
-        ),
-        const SizedBox(height: 10),
+        const _SectionTitle('About Course'),
+        const SizedBox(height: 12),
         Text(
           course.detailedDescription,
-          style: GoogleFonts.inter(
+          style: GoogleFonts.outfit(
             fontWeight: FontWeight.w400,
             fontSize: 14,
-            color: const Color(0xff444651),
+            height: 1.6,
+            color: AppColors.gray,
           ),
         ),
       ],
@@ -331,15 +484,8 @@ class _KeypointsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'What Will I Learn?',
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w800,
-            color: Color(0xFF010029),
-          ),
-        ),
-        const SizedBox(height: 14),
+        const _SectionTitle('What Will I Learn?'),
+        const SizedBox(height: 16),
         twoCol
             ? Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -372,10 +518,11 @@ class _PointsList extends StatelessWidget {
                 Expanded(
                   child: Text(
                     "• $item",
-                    style: GoogleFonts.inter(
+                    style: GoogleFonts.outfit(
                       fontWeight: FontWeight.w400,
                       fontSize: 13,
-                      color: const Color(0xff444651),
+                      height: 1.6,
+                      color: AppColors.gray,
                     ),
                   ),
                 ),
@@ -388,22 +535,18 @@ class _PointsList extends StatelessWidget {
 }
 
 class _InstructorSection extends StatelessWidget {
+  // createdBy from backend is an opaque code, not a display name, so the
+  // original screen hardcoded the academy name + "R" avatar. We keep that.
   final String createdBy;
-  const _InstructorSection({required this.createdBy});
+  final _SubjectPalette? palette;
+  const _InstructorSection({required this.createdBy, this.palette});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'A Course By',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-            color: Color(0xFF010029),
-          ),
-        ),
+        const _SectionTitle('A Course By', fontSize: 16),
         const SizedBox(height: 12),
         Padding(
           padding: const EdgeInsets.all(12),
@@ -411,10 +554,10 @@ class _InstructorSection extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 24,
-                backgroundColor: const Color(0xFF010029),
-                child: const Text(
-                  "R",
-                  style: TextStyle(
+                backgroundColor: AppColors.navyDark,
+                child: Text(
+                  'R',
+                  style: GoogleFonts.outfit(
                     color: Colors.white,
                     fontWeight: FontWeight.w700,
                     fontSize: 18,
@@ -422,20 +565,23 @@ class _InstructorSection extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              const Column(
+              Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "RedCross Academy Kottayam",
-                    style: TextStyle(
+                    'RedCross Academy Kottayam',
+                    style: GoogleFonts.outfit(
                       fontWeight: FontWeight.w700,
                       fontSize: 14,
-                      color: Color(0xFF1A1A1A),
+                      color: AppColors.ink,
                     ),
                   ),
                   Text(
                     'Course Instructor',
-                    style: TextStyle(fontSize: 12, color: Colors.grey),
+                    style: GoogleFonts.outfit(
+                      fontSize: 12,
+                      color: AppColors.gray,
+                    ),
                   ),
                 ],
               ),
@@ -472,19 +618,19 @@ class _EnrolledBanner extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFF010029)),
+        color: AppColors.iconBgNavy,
+        borderRadius: BorderRadius.circular(AppRadii.lg),
+        border: Border.all(color: AppColors.navyDark),
       ),
       child: Row(
         children: [
-          const Icon(Icons.check_circle, color: Color(0xFF010029)),
+          const Icon(Icons.check_circle, color: AppColors.navyDark),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               'Enrolled until ${formatDate(expiresAt)}',
               style: const TextStyle(
-                color: Color(0xFF010029),
+                color: AppColors.navyDark,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -502,98 +648,179 @@ class _StickyPurchaseCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ctrl = Get.find<CourseController>(tag: course.id);
+    final palette = _paletteFor(course);
 
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.10),
-            blurRadius: 24,
-            offset: const Offset(0, 8),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(AppRadii.xxl),
+        border: Border.all(color: AppColors.border),
+        boxShadow: AppShadows.card,
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(24),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(AppRadii.xxl),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Obx(() {
-              final liveCourse = ctrl.currentCourse.value;
-
-              if (liveCourse.paymentStatus == 'paid') {
-                return Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFE8F5E9),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: const Color(0xFF2E7D32)),
-                  ),
-                  child: const Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Icon(Icons.verified_rounded, color: Color(0xFF2E7D32)),
-                      SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          'Course purchased successfully.\nGo to Exams to attend the exams.',
-                          style: TextStyle(
-                            color: Color(0xFF1B5E20),
-                            fontWeight: FontWeight.w700,
-                            fontSize: 14,
-                            height: 1.4,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              }
-
-              if (liveCourse.isEnrolled) {
-                return Column(
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          '₹${NumberFormat('#,##,###').format(course.price)}',
-                          style: const TextStyle(
-                            fontSize: 30,
-                            fontWeight: FontWeight.w900,
-                            color: Color(0xFF010029),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 20),
-                    _PurchaseButton(courseId: course.id),
-                    const SizedBox(height: 12),
-                    _EnrolledBanner(expiresAt: '${liveCourse.trialEndsAt}'),
-                  ],
-                );
-              }
-
-              return Column(
+            // Subject-color accent strip across the top of the card.
+            Container(height: 4, color: palette.fg),
+            Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _PurchaseButton(courseId: course.id),
-                  const SizedBox(height: 12),
-                  _FreeTrialButton(courseId: course.id),
-                ],
-              );
-            }),
+                  Obx(() {
+                    final liveCourse = ctrl.currentCourse.value;
 
-            const SizedBox(height: 20),
-            const Divider(),
-            const SizedBox(height: 16),
-            const _CourseMetaRow(),
-            const SizedBox(height: 34),
-            _InstructorSection(createdBy: course.createdBy),
+                    if (liveCourse.paymentStatus == 'paid') {
+                      return Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: AppColors.iconBgGreen,
+                          borderRadius: BorderRadius.circular(AppRadii.lg),
+                          border: Border.all(color: AppColors.green),
+                        ),
+                        child: const Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(Icons.verified_rounded, color: AppColors.green),
+                            SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                'Course purchased successfully.\nGo to Exams to attend the exams.',
+                                style: TextStyle(
+                                  color: AppColors.green,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 14,
+                                  height: 1.4,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }
+
+                    if (liveCourse.isEnrolled) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _PriceBlock(price: course.price),
+                          const SizedBox(height: 20),
+                          _PurchaseButton(courseId: course.id),
+                          const SizedBox(height: 12),
+                          _EnrolledBanner(expiresAt: '${liveCourse.trialEndsAt}'),
+                        ],
+                      );
+                    }
+
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _PriceBlock(price: course.price),
+                        const SizedBox(height: 20),
+                        _PurchaseButton(courseId: course.id),
+                        const SizedBox(height: 12),
+                        _FreeTrialButton(courseId: course.id),
+                      ],
+                    );
+                  }),
+
+                  const SizedBox(height: 24),
+                  Container(height: 1, color: AppColors.border),
+                  const SizedBox(height: 18),
+                  const _CourseMetaRow(),
+                  const SizedBox(height: 28),
+                  _InstructorSection(
+                    createdBy: course.createdBy,
+                    palette: palette,
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
+    );
+  }
+}
+
+// V6 price block — Playfair price + "Lifetime access" pill + subline.
+// Lives at the top of the sticky purchase card so users see the
+// commitment before the CTA.
+class _PriceBlock extends StatelessWidget {
+  final double price;
+  const _PriceBlock({required this.price});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Text(
+              '₹${NumberFormat('#,##,###').format(price)}',
+              style: GoogleFonts.playfairDisplay(
+                fontSize: 34,
+                fontWeight: FontWeight.w900,
+                color: AppColors.navyDark,
+                height: 1.0,
+              ),
+            ),
+            const SizedBox(width: 8),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Text(
+                'INR',
+                style: GoogleFonts.dmMono(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.gray,
+                  letterSpacing: 1.2,
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              decoration: BoxDecoration(
+                color: AppColors.iconBgGreen,
+                borderRadius: BorderRadius.circular(AppRadii.sm),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.all_inclusive_rounded, size: 12, color: AppColors.green),
+                  const SizedBox(width: 4),
+                  Text(
+                    'Lifetime access',
+                    style: GoogleFonts.outfit(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.green,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 6),
+            Text(
+              '· One-time payment',
+              style: GoogleFonts.outfit(
+                fontSize: 11.5,
+                color: AppColors.gray,
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -617,13 +844,14 @@ class _BottomActionBar extends StatelessWidget {
         16,
         MediaQuery.of(context).padding.bottom + 12,
       ),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: Colors.white,
+        border: Border(top: BorderSide(color: AppColors.border)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.10),
+            color: Color(0x14000000),
             blurRadius: 12,
-            offset: const Offset(0, -4),
+            offset: Offset(0, -4),
           ),
         ],
       ),
@@ -636,20 +864,20 @@ class _BottomActionBar extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFFE8F5E9),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: const Color(0xFF2E7D32)),
+              color: AppColors.iconBgGreen,
+              borderRadius: BorderRadius.circular(AppRadii.lg),
+              border: Border.all(color: AppColors.green),
             ),
             child: const Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.verified_rounded, color: Color(0xFF2E7D32)),
+                Icon(Icons.verified_rounded, color: AppColors.green),
                 SizedBox(width: 10),
                 Expanded(
                   child: Text(
                     'Course purchased successfully.\nGo to Exams to attend the exams.',
                     style: TextStyle(
-                      color: Color(0xFF1B5E20),
+                      color: AppColors.green,
                       fontWeight: FontWeight.w700,
                       fontSize: 14,
                       height: 1.4,
@@ -671,7 +899,7 @@ class _BottomActionBar extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 30,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xFF010029),
+                      color: AppColors.navyDark,
                     ),
                   ),
                 ],
@@ -741,10 +969,10 @@ class _PurchaseButton extends StatelessWidget {
             ),
           ),
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF010029),
-            disabledBackgroundColor: const Color(0xFF010029).withValues(alpha: 0.6),
+            backgroundColor: AppColors.navyDark,
+            disabledBackgroundColor: AppColors.navyDark.withValues(alpha: 0.6),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadii.md),
             ),
             elevation: 2,
           ),
@@ -761,12 +989,12 @@ class _PurchaseButton extends StatelessWidget {
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.xl)),
         title: const Text(
           'Confirm Purchase',
           style: TextStyle(
             fontWeight: FontWeight.w800,
-            color: Color(0xFF010029),
+            color: AppColors.navyDark,
           ),
         ),
         content: Text(
@@ -777,7 +1005,7 @@ class _PurchaseButton extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
+            child: const Text('Cancel', style: TextStyle(color: AppColors.gray)),
           ),
 
           Obx(() {
@@ -792,12 +1020,10 @@ class _PurchaseButton extends StatelessWidget {
                       await ctrl.purchase(courseId: course.id);
                     },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF010029),
-                disabledBackgroundColor: const Color(
-                  0xFF010029,
-                ).withValues(alpha: 0.6),
+                backgroundColor: AppColors.navyDark,
+                disabledBackgroundColor: AppColors.navyDark.withValues(alpha: 0.6),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(AppRadii.md),
                 ),
               ),
               child: isLoading
@@ -845,27 +1071,27 @@ class _FreeTrialButton extends StatelessWidget {
                   width: 20,
                   height: 20,
                   child: CircularProgressIndicator(
-                    color: Color(0xFF010029),
+                    color: AppColors.navyDark,
                     strokeWidth: 2,
                   ),
                 )
               : const Icon(
                   Icons.play_lesson_outlined,
                   size: 20,
-                  color: Color(0xFF010029),
+                  color: AppColors.navyDark,
                 ),
           label: Text(
             isLoading ? 'Activating…' : 'Free 5-Day Trial',
             style: const TextStyle(
-              color: Color(0xFF010029),
+              color: AppColors.navyDark,
               fontWeight: FontWeight.w700,
               fontSize: 15,
             ),
           ),
           style: OutlinedButton.styleFrom(
-            side: const BorderSide(color: Color(0xFF010029), width: 2),
+            side: const BorderSide(color: AppColors.navyDark, width: 2),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadii.md),
             ),
           ),
         ),
@@ -882,12 +1108,12 @@ class _FreeTrialButton extends StatelessWidget {
       context: context,
       builder: (_) => AlertDialog(
         backgroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.xl)),
         title: const Text(
           'Start Free Trial',
           style: TextStyle(
             fontWeight: FontWeight.w800,
-            color: Color(0xFF010029),
+            color: AppColors.navyDark,
           ),
         ),
         content: Text(
@@ -900,7 +1126,7 @@ class _FreeTrialButton extends StatelessWidget {
             onPressed: () => Get.back(),
             child: const Text(
               'Maybe Later',
-              style: TextStyle(color: Colors.grey),
+              style: TextStyle(color: AppColors.gray),
             ),
           ),
           // ✅ Obx inside dialog so the confirm button also shows a spinner
@@ -914,12 +1140,10 @@ class _FreeTrialButton extends StatelessWidget {
                       Get.back();
                     },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF010029),
-                disabledBackgroundColor: const Color(
-                  0xFF010029,
-                ).withValues(alpha: 0.6),
+                backgroundColor: AppColors.navyDark,
+                disabledBackgroundColor: AppColors.navyDark.withValues(alpha: 0.6),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(AppRadii.md),
                 ),
               ),
               child: isLoading
